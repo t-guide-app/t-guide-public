@@ -99,8 +99,9 @@ button, input { font: inherit; }
   box-shadow: 0 10px 24px #0e171c6b;
 }
 .language-switch nav a {
-  display: grid;
+  display: flex;
   align-items: center;
+  gap: 0.55rem;
   min-height: 38px;
   padding: 0.3rem 0.75rem;
   border-radius: 7px;
@@ -110,6 +111,7 @@ button, input { font: inherit; }
   background: #ffffff14;
   color: var(--gold);
 }
+.language-flag { flex: none; width: 20px; height: 20px; }
 
 .hero {
   position: relative;
@@ -351,6 +353,7 @@ h2 {
   .hero-content { padding-block: 5rem 5.3rem; }
   .hero-description { max-width: 32ch; }
   h1 { font-size: clamp(3.05rem, 11vw, 4.25rem); }
+  :lang(de) h1 { font-size: clamp(2.6rem, 11vw, 4.25rem); }
   .hero-caption { inset: auto 0 20px; }
   .listen-layout, .drive-steps, .sample-grid { grid-template-columns: minmax(0, 1fr); }
   .listen-layout { gap: 2rem; }

@@ -8,6 +8,8 @@ Route-based guided audio platform.
 
 Run `node _website/build.mjs` to regenerate the four static pages and `node _website/build.mjs --check` to verify the generated files. When the English revision changes, the generator identifies any edition whose copy still needs review. Update that edition’s `reviewedEnglishRevision` after reviewing its translation. Changing localized wording only changes that edition’s output.
 
+The language selector uses unmodified [Twemoji flag graphics](https://github.com/jdecked/twemoji/tree/v16.0.1) by Twitter and the Twemoji contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Public Technical Documentation
 
 ### Core Documents

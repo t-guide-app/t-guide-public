@@ -9,10 +9,10 @@ const origin = "https://t-guide.app";
 const check = process.argv.includes("--check");
 const assetRoot = "/assets/site/";
 const editions = [
-  { code: "en", tag: "en", name: "English", path: "/", audio: "en", audioLabel: "English" },
-  { code: "de", tag: "de-DE", name: "Deutsch", path: "/de/", audio: "de", audioLabel: "Deutsch" },
-  { code: "pl", tag: "pl-PL", name: "Polski", path: "/pl/", audio: "en", audioLabel: "Angielski" },
-  { code: "ko", tag: "ko-KR", name: "한국어", path: "/ko/", audio: "en", audioLabel: "영어" }
+  { code: "en", tag: "en", name: "English", flag: "gb", path: "/", audio: "en", audioLabel: "English" },
+  { code: "de", tag: "de-DE", name: "Deutsch", flag: "de", path: "/de/", audio: "de", audioLabel: "Deutsch" },
+  { code: "pl", tag: "pl-PL", name: "Polski", flag: "pl", path: "/pl/", audio: "en", audioLabel: "Angielski" },
+  { code: "ko", tag: "ko-KR", name: "한국어", flag: "kr", path: "/ko/", audio: "en", audioLabel: "영어" }
 ];
 const clips = {
   en: [
@@ -96,11 +96,17 @@ function renderSample(edition, copy, index) {
   return `          <article class="sample" aria-labelledby="sample-title-${index}">\n${audioCard}\n          </article>`;
 }
 
+function renderFlag(edition) {
+  const url = assetRoot + "flags/" + edition.flag + ".png";
+  if (!existsSync(join(root, url))) throw new Error("Missing flag " + url);
+  return `<img class="language-flag" src="${url}" width="20" height="20" alt="">`;
+}
+
 function renderEdition(edition, copy) {
   const alternate = ({ tag, path }) => `  <link rel="alternate" hreflang="${tag}" href="${origin + path}">`;
-  const languageLinks = editions.map(({ code, name, path, tag }) => {
-    const active = code === edition.code ? ' aria-current="page"' : "";
-    return `          <a href="${path}" hreflang="${tag}" lang="${tag}"${active}>${escapeHtml(name)}</a>`;
+  const languageLinks = editions.map(language => {
+    const active = language.code === edition.code ? ' aria-current="page"' : "";
+    return `          <a href="${language.path}" hreflang="${language.tag}" lang="${language.tag}"${active}>${renderFlag(language)}<span>${escapeHtml(language.name)}</span></a>`;
   }).join("\n");
   const steps = copy.steps.map(([title, body]) => [
     "          <li>",
@@ -110,6 +116,7 @@ function renderEdition(edition, copy) {
   ].join("\n")).join("\n");
   const parts = {
     alternates: [...editions.map(alternate), alternate({ tag: "x-default", path: "/" })].join("\n"),
+    currentFlag: renderFlag(edition),
     languageLinks,
     steps,
     featuredCard: renderSample(edition, copy, 0),
