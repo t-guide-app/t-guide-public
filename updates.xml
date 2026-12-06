@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>T-Guide launch updates</title>
+    <link>https://t-guide.app/</link>
+    <description>Availability and release updates for T-Guide’s Tenerife driving guide.</description>
+    <language>en</language>
+    <item>
+      <title>T-Guide is in testing</title>
+      <link>https://t-guide.app/#how</link>
+      <guid isPermaLink="false">tag:t-guide.app,2026-12-06:testing</guid>
+      <description>The T-Guide app is in testing. You can listen to an excerpt from the Arafo volcano story on the website. Public download details will be shared here when available.</description>
+    </item>
+  </channel>
+</rss>
