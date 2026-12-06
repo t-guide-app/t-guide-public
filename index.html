@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b1c">
+  <meta name="description" content="Hear stories about Tenerife as you drive past the places they’re about. Listen to a sample from the T-Guide app.">
+  <title>T-Guide — An Audio Guide for Driving Tenerife</title>
+  <link rel="canonical" href="https://t-guide.app/">
+  <link rel="icon" href="assets/site/mascot.webp" type="image/webp">
+  <link rel="stylesheet" href="assets/site/site.css">
+  <script src="assets/site/player.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="./" aria-label="T-Guide home">
+        <img class="brand-mascot" src="assets/site/mascot.webp" width="188" height="259" alt="">
+        <img class="brand-wordmark" src="assets/site/wordmark.webp" width="765" height="88" alt="T-Guide.app">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#listen">Listen</a>
+        <a href="#how">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <img class="hero-photo" src="assets/site/teide-road.webp" width="1800" height="1010" alt="" fetchpriority="high">
+      <div class="shell hero-content">
+        <p class="location"><span aria-hidden="true"></span>Tenerife, Canary Islands</p>
+        <h1 id="headline">Drive Tenerife.<br><em>Hear its stories.</em></h1>
+        <p class="hero-description">T-Guide plays local stories as you reach the places they’re about, with spoken directions along the way.</p>
+        <a class="button" href="#listen"><span class="play-icon" aria-hidden="true"></span>Hear a sample</a>
+      </div>
+      <div class="shell hero-caption"><span aria-hidden="true"></span>Road to Mount Teide</div>
+    </section>
+
+    <section class="listen" id="listen" aria-labelledby="listen-heading">
+      <div class="shell listen-layout">
+        <div class="listen-copy">
+          <p class="eyebrow">From the guide</p>
+          <h2 id="listen-heading">The Arafo volcano</h2>
+          <p class="section-description">On the TF-1 heading east, T-Guide points out the dark volcanic mound near the ridge and tells you what happened there in 1705.</p>
+
+          <div class="audio-card">
+            <div class="audio-details">
+              <span>Arafo volcano</span>
+              <span class="audio-language">English</span>
+            </div>
+            <audio id="sample-audio" controls preload="metadata" aria-label="Arafo volcano guide preview">
+              <source src="assets/site/arafo-preview.mp3" type="audio/mpeg">
+              <a href="assets/site/arafo-preview.mp3">Open the audio sample</a>
+            </audio>
+            <div class="player" id="sample-player" hidden>
+              <button id="sample-toggle" class="player-toggle" type="button" aria-label="Play sample">
+                <span class="play-icon" aria-hidden="true"></span>
+              </button>
+              <div class="player-track">
+                <label class="sr-only" for="sample-position">Playback position in seconds</label>
+                <input type="range" id="sample-position" min="0" max="14.35" value="0" step="0.05">
+                <div class="player-time"><span id="sample-elapsed">0:00</span><span id="sample-total">0:14</span></div>
+              </div>
+            </div>
+            <p class="player-message" id="sample-message" role="status" hidden></p>
+          </div>
+
+          <details class="transcript">
+            <summary>Read the transcript</summary>
+            <p>If the left-hand mountain range is clear of clouds, look up near the ridge. That remarkably smooth black mound among the jagged rock is a volcano which spit fire, back in 1705.</p>
+          </details>
+        </div>
+        <figure class="route">
+          <img src="assets/site/arafo-map.webp" width="900" height="550" alt="Map of Tenerife showing the eastbound drive from Costa Adeje along the south coast to the Arafo story area on the TF-1." loading="lazy">
+          <figcaption class="route-caption">
+            <strong>Costa Adeje to the Arafo coast</strong>
+            <span>Example drive · TF-1 eastbound</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-heading">
+      <div class="shell">
+        <h2 id="how-heading">How it works</h2>
+        <ol class="drive-steps">
+          <li>
+            <h3>Set up before you drive</h3>
+            <p>Choose your language and direction, then let T-Guide guide you from your pickup area to the route entrance.</p>
+          </li>
+          <li>
+            <h3>Listen along the route</h3>
+            <p>GPS cues bring in local stories as you reach the places they describe.</p>
+          </li>
+          <li>
+            <h3>Follow spoken directions</h3>
+            <p>Navigation cues help you follow the route while you keep your attention on the road.</p>
+          </li>
+        </ol>
+        <p class="availability"><span aria-hidden="true"></span>T-Guide is in testing. Public download details will appear here when available.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-layout">
+      <a class="brand" href="./" aria-label="T-Guide home">
+        <img class="brand-mascot" src="assets/site/mascot.webp" width="188" height="259" alt="">
+        <img class="brand-wordmark" src="assets/site/wordmark.webp" width="765" height="88" alt="T-Guide.app">
+      </a>
+      <div class="footer-docs">
+        <p>Technical disclosures</p>
+        <a href="https://t-guide.app/stitcher-method-v1.html">Stitcher Method v1</a>
+        <a href="https://t-guide.app/parallel-gpx-trigger-v1.html">Parallel GPX Trigger Handling v1</a>
+      </div>
+      <div class="footer-credits">
+        <p>Photo and map</p>
+        <a href="https://commons.wikimedia.org/wiki/File:Fog_above_the_mountain_road_(Unsplash).jpg">Mount Teide photo by Jamie Street</a>
+        <a href="https://www.naturalearthdata.com/">Coastline by Natural Earth</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
