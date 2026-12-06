@@ -1,5 +1,6 @@
 const samples = document.querySelectorAll(".audio-card audio");
 const controlsTemplate = document.querySelector("#audio-controls");
+const playerCopy = controlsTemplate.dataset;
 
 function formatTime(seconds) {
   const wholeSeconds = Math.floor(seconds);
@@ -16,8 +17,10 @@ function enhancePlayer(audio) {
   const message = controls.querySelector(".player-message");
   const title = audio.getAttribute("aria-label");
   const listedDuration = Number(audio.dataset.duration);
+  let restartAtEnd = false;
 
-  position.setAttribute("aria-label", "Playback position for " + title);
+  const label = pattern => pattern.replace("{title}", () => title);
+  position.setAttribute("aria-label", label(playerCopy.position));
 
   function updatePlayer() {
     const isPlaying = !audio.paused && !audio.ended;
@@ -26,7 +29,7 @@ function enhancePlayer(audio) {
     const elapsedText = formatTime(audio.currentTime);
 
     toggle.dataset.playing = String(isPlaying);
-    toggle.setAttribute("aria-label", (isPlaying ? "Pause " : "Play ") + title);
+    toggle.setAttribute("aria-label", label(isPlaying ? playerCopy.pause : playerCopy.play));
     position.max = String(duration);
     position.disabled = !durationLoaded;
     position.value = String(audio.currentTime);
@@ -36,7 +39,7 @@ function enhancePlayer(audio) {
   }
 
   function reportPlaybackError() {
-    message.textContent = "The audio sample couldn’t play. You can read its transcript below.";
+    message.textContent = playerCopy.error;
     message.hidden = false;
   }
 
@@ -51,7 +54,8 @@ function enhancePlayer(audio) {
     }
 
     try {
-      if (audio.ended || audio.currentTime >= audio.duration) audio.currentTime = 0;
+      if (restartAtEnd || audio.ended || audio.currentTime >= audio.duration) audio.currentTime = 0;
+      restartAtEnd = false;
       await audio.play();
       message.hidden = true;
     } catch (error) {
@@ -60,7 +64,12 @@ function enhancePlayer(audio) {
   });
 
   position.addEventListener("input", () => {
-    if (Number.isFinite(audio.duration)) audio.currentTime = Number(position.value);
+    if (Number.isFinite(audio.duration)) {
+      const target = position.valueAsNumber;
+      // The browser can revise an MP3's duration while it seeks to the end.
+      restartAtEnd = target >= Number(position.max);
+      audio.currentTime = target;
+    }
   });
 
   for (const event of ["loadedmetadata", "durationchange", "timeupdate", "play", "pause", "ended"]) {

@@ -7,31 +7,45 @@
   <meta name="description" content="Hear stories about Tenerife as you drive past the places they’re about. Listen to a sample from the T-Guide app.">
   <title>T-Guide — An Audio Guide for Driving Tenerife</title>
   <link rel="canonical" href="https://t-guide.app/">
-  <link rel="alternate" href="updates.xml" type="application/rss+xml" title="T-Guide launch updates">
-  <link rel="icon" href="assets/site/mascot.webp" type="image/webp">
-  <link rel="stylesheet" href="assets/site/site.css?v=2">
-  <script src="assets/site/player.js?v=2" defer></script>
+  <link rel="alternate" hreflang="en" href="https://t-guide.app/">
+  <link rel="alternate" hreflang="de-DE" href="https://t-guide.app/de/">
+  <link rel="alternate" hreflang="pl-PL" href="https://t-guide.app/pl/">
+  <link rel="alternate" hreflang="ko-KR" href="https://t-guide.app/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://t-guide.app/">
+  <link rel="alternate" href="/updates.xml" type="application/rss+xml" title="Follow launch updates (RSS)">
+  <link rel="icon" href="/assets/site/mascot.webp" type="image/webp">
+  <link rel="stylesheet" href="/assets/site/site.css?v=3">
+  <script src="/assets/site/player.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-layout">
-      <a class="brand" href="./" aria-label="T-Guide home">
-        <img class="brand-wordmark" src="assets/site/wordmark.webp" width="765" height="88" alt="T-Guide.app">
+      <a class="brand" href="/" aria-label="T-Guide home">
+        <img class="brand-wordmark" src="/assets/site/wordmark.webp" width="765" height="88" alt="T-Guide.app">
       </a>
-      <nav aria-label="Main navigation">
+      <nav class="section-nav" aria-label="Main navigation">
         <a href="#listen">Listen</a>
         <a href="#how">How it works</a>
       </nav>
+      <details class="language-switch">
+        <summary aria-label="Website languages · English">English</summary>
+        <nav aria-label="Website languages">
+          <a href="/" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/de/" hreflang="de-DE" lang="de-DE">Deutsch</a>
+          <a href="/pl/" hreflang="pl-PL" lang="pl-PL">Polski</a>
+          <a href="/ko/" hreflang="ko-KR" lang="ko-KR">한국어</a>
+        </nav>
+      </details>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" aria-labelledby="headline">
-      <img class="hero-photo" src="assets/site/teide-road.webp" width="1800" height="1010" alt="" fetchpriority="high">
+      <img class="hero-photo" src="/assets/site/teide-road.webp" width="1800" height="1010" alt="" fetchpriority="high">
       <div class="shell hero-content">
         <div class="hero-intro">
-          <img class="hero-mascot" src="assets/site/mascot.webp" width="188" height="259" alt="">
+          <img class="hero-mascot" src="/assets/site/mascot.webp" width="188" height="259" alt="">
           <p class="location">Tenerife, Canary Islands</p>
         </div>
         <h1 id="headline">Drive Tenerife.<br><em>Hear its stories.</em></h1>
@@ -50,22 +64,21 @@
 
           <div class="audio-card">
             <div class="audio-details">
-              <span>Arafo volcano</span>
-              <span class="audio-language">English</span>
+              <span id="sample-title-0">Arafo volcano</span>
+              <span class="audio-language" id="sample-language-0">English</span>
             </div>
-            <audio controls preload="metadata" aria-label="Arafo volcano" data-duration="14.35">
-              <source src="assets/site/arafo-preview.mp3" type="audio/mpeg">
-              <a href="assets/site/arafo-preview.mp3">Open the audio sample</a>
+            <audio controls preload="metadata" aria-label="Arafo volcano" aria-describedby="sample-language-0" data-duration="14.35">
+              <source src="/assets/site/arafo-preview.mp3" type="audio/mpeg">
+              <a href="/assets/site/arafo-preview.mp3">Open the audio sample</a>
             </audio>
           </div>
-
           <details class="transcript">
             <summary>Read the transcript</summary>
             <p>If the left-hand mountain range is clear of clouds, look up near the ridge. That remarkably smooth black mound among the jagged rock is a volcano which spit fire, back in 1705.</p>
           </details>
         </div>
         <figure class="route">
-          <img src="assets/site/arafo-map.webp" width="900" height="550" alt="Map of Tenerife showing the eastbound drive from Costa Adeje along the south coast to the Arafo story area on the TF-1." loading="lazy">
+          <img src="/assets/site/arafo-map.webp" width="900" height="550" alt="Map of Tenerife showing the eastbound drive from Costa Adeje along the south coast to the Arafo story area on the TF-1." loading="lazy">
           <figcaption class="route-caption">
             <strong>Costa Adeje to the Arafo coast</strong>
             <span>Example drive · TF-1 eastbound</span>
@@ -75,15 +88,15 @@
       <section class="shell more-samples" aria-labelledby="more-samples-heading">
         <h2 id="more-samples-heading">More from the guide</h2>
         <div class="sample-grid">
-          <article class="sample" aria-labelledby="banana-title">
+          <article class="sample" aria-labelledby="sample-title-1">
             <div class="audio-card">
               <div class="audio-details">
-                <h3 id="banana-title">Banana plantation walls</h3>
-                <span class="audio-language">English</span>
+                <h3 id="sample-title-1">Banana plantation walls</h3>
+                <span class="audio-language" id="sample-language-1">English</span>
               </div>
-              <audio controls preload="none" aria-label="Banana plantation walls" data-duration="21.94">
-                <source src="assets/site/banana-plantation-walls.mp3" type="audio/mpeg">
-                <a href="assets/site/banana-plantation-walls.mp3">Open the audio sample</a>
+              <audio controls preload="none" aria-label="Banana plantation walls" aria-describedby="sample-language-1" data-duration="21.94">
+                <source src="/assets/site/banana-plantation-walls.mp3" type="audio/mpeg">
+                <a href="/assets/site/banana-plantation-walls.mp3">Open the audio sample</a>
               </audio>
             </div>
             <details class="transcript">
@@ -91,15 +104,15 @@
               <p>Take a look around you. You are completely surrounded by banana plantations. Now, I will admit, it is not exactly a pretty sight. Banana trees are naturally so gorgeous and decorative. Yet, every single banana tree is hiding behind high walls. How weird is that?</p>
             </details>
           </article>
-          <article class="sample" aria-labelledby="guanche-title">
+          <article class="sample" aria-labelledby="sample-title-2">
             <div class="audio-card">
               <div class="audio-details">
-                <h3 id="guanche-title">The Guanche crossing</h3>
-                <span class="audio-language">English</span>
+                <h3 id="sample-title-2">The Guanche crossing</h3>
+                <span class="audio-language" id="sample-language-2">English</span>
               </div>
-              <audio controls preload="none" aria-label="The Guanche crossing" data-duration="19.53">
-                <source src="assets/site/guanche-crossing.mp3" type="audio/mpeg">
-                <a href="assets/site/guanche-crossing.mp3">Open the audio sample</a>
+              <audio controls preload="none" aria-label="The Guanche crossing" aria-describedby="sample-language-2" data-duration="19.53">
+                <source src="/assets/site/guanche-crossing.mp3" type="audio/mpeg">
+                <a href="/assets/site/guanche-crossing.mp3">Open the audio sample</a>
               </audio>
             </div>
             <details class="transcript">
@@ -107,15 +120,15 @@
               <p>Now, how the Guanches actually crossed the ocean? Nobody really knows. They likely crafted some kind of basic raft, a kayak, or a primitive canoe. After all, the shortest distance between the Canary Islands and the African coast is only one hundred kilometers!</p>
             </details>
           </article>
-          <article class="sample" aria-labelledby="alcala-title">
+          <article class="sample" aria-labelledby="sample-title-3">
             <div class="audio-card">
               <div class="audio-details">
-                <h3 id="alcala-title">Alcalá, a fishing village</h3>
-                <span class="audio-language">English</span>
+                <h3 id="sample-title-3">Alcalá, a fishing village</h3>
+                <span class="audio-language" id="sample-language-3">English</span>
               </div>
-              <audio controls preload="none" aria-label="Alcalá, a fishing village" data-duration="11.37">
-                <source src="assets/site/alcala-fishing-village.mp3" type="audio/mpeg">
-                <a href="assets/site/alcala-fishing-village.mp3">Open the audio sample</a>
+              <audio controls preload="none" aria-label="Alcalá, a fishing village" aria-describedby="sample-language-3" data-duration="11.37">
+                <source src="/assets/site/alcala-fishing-village.mp3" type="audio/mpeg">
+                <a href="/assets/site/alcala-fishing-village.mp3">Open the audio sample</a>
               </audio>
             </div>
             <details class="transcript">
@@ -127,7 +140,7 @@
       </section>
     </section>
 
-    <template id="audio-controls">
+    <template id="audio-controls" data-play="Play {title}" data-pause="Pause {title}" data-position="Playback position for {title}" data-error="The audio sample couldn’t play. You can read its transcript below.">
       <div class="player">
         <button class="player-toggle" type="button">
           <span class="play-icon" aria-hidden="true"></span>
@@ -158,21 +171,21 @@
           </li>
         </ol>
         <p class="availability"><span aria-hidden="true"></span>T-Guide is in testing. Public download details will appear here when available.</p>
-        <a class="updates-link" href="updates.xml">Follow launch updates (RSS)</a>
+        <a class="updates-link" href="/updates.xml" hreflang="en">Follow launch updates (RSS)</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="shell footer-layout">
-      <a class="brand" href="./" aria-label="T-Guide home">
-        <img class="brand-mascot" src="assets/site/mascot.webp" width="188" height="259" alt="">
-        <img class="brand-wordmark" src="assets/site/wordmark.webp" width="765" height="88" alt="T-Guide.app">
+      <a class="brand" href="/" aria-label="T-Guide home">
+        <img class="brand-mascot" src="/assets/site/mascot.webp" width="188" height="259" alt="">
+        <img class="brand-wordmark" src="/assets/site/wordmark.webp" width="765" height="88" alt="T-Guide.app">
       </a>
       <div class="footer-docs">
         <p>Technical disclosures</p>
-        <a href="https://t-guide.app/stitcher-method-v1.html">Stitcher Method v1</a>
-        <a href="https://t-guide.app/parallel-gpx-trigger-v1.html">Parallel GPX Trigger Handling v1</a>
+        <a href="https://t-guide.app/stitcher-method-v1.html" hreflang="en" lang="en">Stitcher Method v1</a>
+        <a href="https://t-guide.app/parallel-gpx-trigger-v1.html" hreflang="en" lang="en">Parallel GPX Trigger Handling v1</a>
       </div>
       <div class="footer-credits">
         <p>Photo and map</p>

@@ -1,0 +1,61 @@
+{
+  "title": "T-Guide — An Audio Guide for Driving Tenerife",
+  "description": "Hear stories about Tenerife as you drive past the places they’re about. Listen to a sample from the T-Guide app.",
+  "skip": "Skip to content",
+  "navigation": "Main navigation",
+  "languages": "Website languages",
+  "listen": "Listen",
+  "how": "How it works",
+  "island": "Tenerife, Canary Islands",
+  "headline": "Drive Tenerife.",
+  "headlineAccent": "Hear its stories.",
+  "intro": "T-Guide plays local stories as you reach the places they’re about, with spoken directions along the way.",
+  "playSample": "Hear a sample",
+  "heroLocation": "Road to Mount Teide",
+  "fromGuide": "From the guide",
+  "arafoIntro": "On the TF-1 heading east, T-Guide points out the dark volcanic mound near the ridge and tells you what happened there in 1705.",
+  "routeAlt": "Map of Tenerife showing the eastbound drive from Costa Adeje along the south coast to the Arafo story area on the TF-1.",
+  "routeTitle": "Costa Adeje to the Arafo coast",
+  "routeDetail": "Example drive · TF-1 eastbound",
+  "moreSamples": "More from the guide",
+  "transcript": "Read the transcript",
+  "translatedTranscript": "Read the translated transcript",
+  "openAudio": "Open the audio sample",
+  "play": "Play {title}",
+  "pause": "Pause {title}",
+  "position": "Playback position for {title}",
+  "playbackError": "The audio sample couldn’t play. You can read its transcript below.",
+  "steps": [
+    [
+      "Set up before you drive",
+      "Choose your language and direction, then let T-Guide guide you from your pickup area to the route entrance."
+    ],
+    [
+      "Listen along the route",
+      "GPS cues bring in local stories as you reach the places they describe."
+    ],
+    [
+      "Follow spoken directions",
+      "Navigation cues help you follow the route while you keep your attention on the road."
+    ]
+  ],
+  "availability": "T-Guide is in testing. Public download details will appear here when available.",
+  "updates": "Follow launch updates (RSS)",
+  "technical": "Technical disclosures",
+  "credits": "Photo and map",
+  "photoCredit": "Mount Teide photo by Jamie Street",
+  "mapCredit": "Coastline by Natural Earth",
+  "home": "T-Guide home",
+  "sampleTitles": [
+    "Arafo volcano",
+    "Banana plantation walls",
+    "The Guanche crossing",
+    "Alcalá, a fishing village"
+  ],
+  "sampleTranscripts": [
+    "If the left-hand mountain range is clear of clouds, look up near the ridge. That remarkably smooth black mound among the jagged rock is a volcano which spit fire, back in 1705.",
+    "Take a look around you. You are completely surrounded by banana plantations. Now, I will admit, it is not exactly a pretty sight. Banana trees are naturally so gorgeous and decorative. Yet, every single banana tree is hiding behind high walls. How weird is that?",
+    "Now, how the Guanches actually crossed the ocean? Nobody really knows. They likely crafted some kind of basic raft, a kayak, or a primitive canoe. After all, the shortest distance between the Canary Islands and the African coast is only one hundred kilometers!",
+    "Welcome to Alcalá! Alcalá was once a tiny fishing village. It has grown into a laid-back coastal spot that’s genuinely worth considering for a beach day."
+  ]
+}

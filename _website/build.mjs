@@ -1,0 +1,156 @@
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const website = join(root, "_website");
+const origin = "https://t-guide.app";
+const check = process.argv.includes("--check");
+const assetRoot = "/assets/site/";
+const editions = [
+  { code: "en", tag: "en", name: "English", path: "/", audio: "en", audioLabel: "English" },
+  { code: "de", tag: "de-DE", name: "Deutsch", path: "/de/", audio: "de", audioLabel: "Deutsch" },
+  { code: "pl", tag: "pl-PL", name: "Polski", path: "/pl/", audio: "en", audioLabel: "Angielski" },
+  { code: "ko", tag: "ko-KR", name: "한국어", path: "/ko/", audio: "en", audioLabel: "영어" }
+];
+const clips = {
+  en: [
+    ["arafo-preview.mp3", 14.35],
+    ["banana-plantation-walls.mp3", 21.94],
+    ["guanche-crossing.mp3", 19.53],
+    ["alcala-fishing-village.mp3", 11.37]
+  ],
+  de: [
+    ["de/arafo-volcano-preview.mp3", 15.28],
+    ["de/banana-plantation-walls.mp3", 22.48],
+    ["de/guanche-crossing.mp3", 21.61],
+    ["de/alcala-fishing-village.mp3", 12.42]
+  ]
+};
+const template = readFileSync(join(website, "home.html"), "utf8");
+const masterFile = readFileSync(join(website, "en.json"), "utf8");
+const master = JSON.parse(masterFile);
+const masterRevision = createHash("sha256").update(JSON.stringify(master)).digest("hex");
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function loadCopy(edition) {
+  const copy = edition.code === "en"
+    ? master
+    : JSON.parse(readFileSync(join(website, edition.code + ".json"), "utf8"));
+  for (const [key, value] of Object.entries(master)) {
+    if (typeof value === "string" && !copy[key]?.trim()) {
+      throw new Error(edition.name + " is missing " + key);
+    }
+  }
+  const clipCount = clips[edition.audio].length;
+  for (const key of ["sampleTitles", "sampleTranscripts"]) {
+    if (!Array.isArray(copy[key]) || copy[key].length !== clipCount || copy[key].some(item => !item?.trim())) {
+      throw new Error(edition.name + " needs " + clipCount + " entries for " + key);
+    }
+  }
+  if (!Array.isArray(copy.steps) || copy.steps.length !== 3 ||
+      copy.steps.some(step => !Array.isArray(step) || step.length !== 2 || step.some(item => !item?.trim()))) {
+    throw new Error(edition.name + " needs three complete driving steps");
+  }
+  for (const key of ["play", "pause", "position"]) {
+    if (!copy[key].includes("{title}")) throw new Error(edition.name + " needs {title} in " + key);
+  }
+  return copy;
+}
+
+function renderSample(edition, copy, index) {
+  const [file, duration] = clips[edition.audio][index];
+  if (!existsSync(join(root, assetRoot, file))) throw new Error("Missing audio file " + file);
+  const url = escapeHtml(assetRoot + file);
+  const title = escapeHtml(copy.sampleTitles[index]);
+  const featured = index === 0;
+  const spacing = " ".repeat(featured ? 10 : 12);
+  const element = featured ? "span" : "h3";
+  const audioLanguageId = "sample-language-" + index;
+  const transcriptLabel = edition.audio === edition.code ? copy.transcript : copy.translatedTranscript;
+  const preload = featured ? "metadata" : "none";
+  const audioCard = [
+    '<div class="audio-card">',
+    '  <div class="audio-details">',
+    `    <${element} id="sample-title-${index}">${title}</${element}>`,
+    `    <span class="audio-language" id="${audioLanguageId}">${escapeHtml(edition.audioLabel)}</span>`,
+    '  </div>',
+    `  <audio controls preload="${preload}" aria-label="${title}" aria-describedby="${audioLanguageId}" data-duration="${duration}">`,
+    `    <source src="${url}" type="audio/mpeg">`,
+    `    <a href="${url}">${escapeHtml(copy.openAudio)}</a>`,
+    '  </audio>',
+    '</div>',
+    '<details class="transcript">',
+    `  <summary>${escapeHtml(transcriptLabel)}</summary>`,
+    `  <p>${escapeHtml(copy.sampleTranscripts[index])}</p>`,
+    '</details>'
+  ].map(line => spacing + line).join("\n");
+
+  if (featured) return audioCard;
+  return `          <article class="sample" aria-labelledby="sample-title-${index}">\n${audioCard}\n          </article>`;
+}
+
+function renderEdition(edition, copy) {
+  const alternate = ({ tag, path }) => `  <link rel="alternate" hreflang="${tag}" href="${origin + path}">`;
+  const languageLinks = editions.map(({ code, name, path, tag }) => {
+    const active = code === edition.code ? ' aria-current="page"' : "";
+    return `          <a href="${path}" hreflang="${tag}" lang="${tag}"${active}>${escapeHtml(name)}</a>`;
+  }).join("\n");
+  const steps = copy.steps.map(([title, body]) => [
+    "          <li>",
+    `            <h3>${escapeHtml(title)}</h3>`,
+    `            <p>${escapeHtml(body)}</p>`,
+    "          </li>"
+  ].join("\n")).join("\n");
+  const parts = {
+    alternates: [...editions.map(alternate), alternate({ tag: "x-default", path: "/" })].join("\n"),
+    languageLinks,
+    steps,
+    featuredCard: renderSample(edition, copy, 0),
+    sampleGrid: clips[edition.audio].slice(1).map((_, index) => renderSample(edition, copy, index + 1)).join("\n")
+  };
+  const names = {
+    ...copy,
+    ...edition,
+    mapPath: assetRoot + (edition.code === "en" ? "arafo-map.webp" : "arafo-map-" + edition.code + ".webp"),
+    canonical: origin + edition.path,
+    featuredTitle: edition.code === "en" ? "The " + copy.sampleTitles[0] : copy.sampleTitles[0],
+    languageLabel: copy.languages + " · " + edition.name
+  };
+  if (!existsSync(join(root, names.mapPath))) throw new Error("Missing map " + names.mapPath);
+  return template.replace(/\{\{([a-zA-Z]+)\}\}/g, (_, key) => {
+    if (Object.hasOwn(parts, key)) return parts[key];
+    if (!Object.hasOwn(names, key)) throw new Error("Unknown website field " + key);
+    return escapeHtml(names[key]);
+  });
+}
+
+const copies = editions.map(edition => ({ edition, copy: loadCopy(edition) }));
+const stale = copies
+  .filter(({ edition, copy }) => edition.code !== "en" && copy.reviewedEnglishRevision !== masterRevision)
+  .map(({ edition }) => edition.name);
+if (stale.length) {
+  throw new Error("Copy review required for " + stale.join(", ") + " against English revision " + masterRevision);
+}
+
+const pages = copies.map(({ edition, copy }) => ({
+  file: join(root, edition.path, "index.html"),
+  html: renderEdition(edition, copy)
+}));
+for (const { file, html } of pages) {
+  if (check) {
+    if (!existsSync(file) || readFileSync(file, "utf8") !== html) {
+      throw new Error(file + " needs regeneration");
+    }
+  } else {
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, html);
+  }
+}
+console.log("Verified " + editions.map(edition => edition.tag).join(", ") + " against English " + masterRevision.slice(0, 12));

@@ -1,0 +1,62 @@
+{
+  "reviewedEnglishRevision": "8d36a1f06c700e39bcf5118810e1f771d09b4b763935eac43af28ad758206c83",
+  "title": "T-Guide – Der Audioguide für deine Fahrt durch Tenerife",
+  "description": "Hör Geschichten über Tenerife, während du an den Orten vorbeifährst, von denen sie handeln. Entdecke die T-Guide-App mit einer Hörprobe.",
+  "skip": "Zum Inhalt springen",
+  "navigation": "Hauptnavigation",
+  "languages": "Sprache wählen",
+  "listen": "Hörproben",
+  "how": "So funktioniert’s",
+  "island": "Tenerife, Kanarische Inseln",
+  "headline": "Fahr durch Tenerife.",
+  "headlineAccent": "Hör die Geschichten.",
+  "intro": "T-Guide erzählt dir unterwegs die Geschichten der Orte, an denen du vorbeifährst. Sprachansagen weisen dir den Weg.",
+  "playSample": "Hörprobe anhören",
+  "heroLocation": "Straße zum Teide",
+  "fromGuide": "Aus dem Audioguide",
+  "arafoIntro": "Auf der TF-1 Richtung Osten weist dich T-Guide auf den dunklen Vulkankegel nahe dem Bergkamm hin und erzählt, was dort 1705 geschah.",
+  "routeAlt": "Karte von Tenerife mit der Fahrt von Costa Adeje entlang der Südküste bis zum Abschnitt der TF-1, auf dem die Geschichte über Arafo zu hören ist.",
+  "routeTitle": "Von Costa Adeje zur Küste bei Arafo",
+  "routeDetail": "Beispielroute · TF-1 Richtung Osten",
+  "moreSamples": "Weitere Hörproben",
+  "transcript": "Transkript lesen",
+  "translatedTranscript": "Deutsche Übersetzung lesen",
+  "openAudio": "Hörprobe öffnen",
+  "play": "„{title}“ abspielen",
+  "pause": "„{title}“ pausieren",
+  "position": "Wiedergabeposition für „{title}“",
+  "playbackError": "Die Hörprobe ließ sich nicht abspielen. Unten kannst du den Text lesen.",
+  "steps": [
+    [
+      "Vor der Fahrt einrichten",
+      "Wähle deine Sprache und Fahrtrichtung. T-Guide führt dich von deiner Abholzone zum Start der Route."
+    ],
+    [
+      "Unterwegs zuhören",
+      "GPS startet die Geschichten, sobald du die Orte erreichst, von denen sie handeln."
+    ],
+    [
+      "Sprachansagen folgen",
+      "Sprachansagen weisen dir den Weg, damit du dich auf die Straße konzentrieren kannst."
+    ]
+  ],
+  "availability": "T-Guide wird derzeit getestet. Sobald die App öffentlich verfügbar ist, findest du hier Informationen zum Download.",
+  "updates": "Neuigkeiten zur Veröffentlichung (RSS)",
+  "technical": "Technische Dokumentation (Englisch)",
+  "credits": "Foto und Karte",
+  "photoCredit": "Teide-Foto von Jamie Street",
+  "mapCredit": "Küstenlinie von Natural Earth",
+  "home": "T-Guide-Startseite",
+  "sampleTitles": [
+    "Der Vulkan von Arafo",
+    "Die Mauern der Bananenplantagen",
+    "Die Überfahrt der Guanches",
+    "Alcalá, ein Fischerdorf"
+  ],
+  "sampleTranscripts": [
+    "Wenn die Bergkette links wolkenfrei ist, schauen Sie einmal nach oben, in die Nähe des Kamms. Dieser auffallend glatte schwarze Hügel zwischen den zerklüfteten Felsen ist ein Vulkan, der 1705 Feuer gespuckt hat.",
+    "Schauen Sie sich einmal um. Sie sind hier vollständig von Bananenplantagen umgeben. Nun, ich gebe zu, es ist nicht gerade ein schöner Anblick. Dabei sind Bananenstauden von Natur aus so wunderschön und dekorativ. Doch jede einzelne Bananenstaude versteckt sich hinter hohen Mauern – wie seltsam ist das denn?",
+    "Nun … wie haben die Guanches eigentlich den Ozean überquert? Das weiß niemand so genau. Wahrscheinlich bauten sie so etwas wie ein einfaches Floß … ein Kajak … oder ein primitives Kanu. Schließlich … beträgt die kürzeste Entfernung zwischen den Kanarischen Inseln und der afrikanischen Küste nur hundert Kilometer!",
+    "Willkommen in Alcalá! Alcalá war einst ein winziges Fischerdorf und hat sich zu einem entspannten Küstenort entwickelt, der für einen Tag am Strand wirklich eine Überlegung wert ist."
+  ]
+}

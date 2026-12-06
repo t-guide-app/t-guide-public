@@ -1,0 +1,62 @@
+{
+  "reviewedEnglishRevision": "8d36a1f06c700e39bcf5118810e1f771d09b4b763935eac43af28ad758206c83",
+  "title": "T-Guide – audioprzewodnik dla kierowców na wyspie Tenerife",
+  "description": "Posłuchaj opowieści o wyspie Tenerife, gdy mijasz miejsca, których dotyczą. Odkryj przykładowe nagrania z aplikacji T-Guide.",
+  "skip": "Przejdź do treści",
+  "navigation": "Nawigacja główna",
+  "languages": "Wybierz język",
+  "listen": "Posłuchaj",
+  "how": "Jak to działa",
+  "island": "Tenerife, Wyspy Kanaryjskie",
+  "headline": "Rusz w drogę po Tenerife.",
+  "headlineAccent": "Posłuchaj opowieści wyspy.",
+  "intro": "Podczas jazdy T-Guide opowiada o mijanych miejscach i podpowiada, którędy jechać.",
+  "playSample": "Posłuchaj próbki",
+  "heroLocation": "Droga na Teide",
+  "fromGuide": "Fragment przewodnika",
+  "arafoIntro": "Gdy jedziesz drogą TF-1 na wschód, T-Guide wskazuje ci ciemne wulkaniczne wzniesienie przy grani i opowiada, co wydarzyło się tam w 1705 roku.",
+  "routeAlt": "Mapa wyspy Tenerife z przykładową trasą na wschód drogą TF-1. Trasa biegnie wzdłuż południowego wybrzeża od Costa Adeje do okolic Arafo, gdzie rozbrzmiewa opowieść.",
+  "routeTitle": "Z Costa Adeje na wybrzeże w okolicy Arafo",
+  "routeDetail": "Przykładowa trasa · TF-1 na wschód",
+  "moreSamples": "Więcej nagrań z przewodnika",
+  "transcript": "Przeczytaj zapis nagrania",
+  "translatedTranscript": "Przeczytaj tłumaczenie nagrania",
+  "openAudio": "Otwórz nagranie",
+  "play": "Odtwórz nagranie „{title}”",
+  "pause": "Wstrzymaj nagranie „{title}”",
+  "position": "Pozycja odtwarzania w nagraniu „{title}”",
+  "playbackError": "Nie udało się odtworzyć nagrania. Poniżej znajdziesz jego tłumaczenie.",
+  "steps": [
+    [
+      "Przygotuj się do jazdy",
+      "Wybierz język i kierunek jazdy. T-Guide poprowadzi cię z miejsca odbioru do początku trasy."
+    ],
+    [
+      "Słuchaj po drodze",
+      "T-Guide korzysta z GPS, by odtwarzać opowieści w miejscach, których dotyczą."
+    ],
+    [
+      "Kieruj się wskazówkami głosowymi",
+      "Komunikaty głosowe pomagają trzymać się trasy i skupić uwagę na drodze."
+    ]
+  ],
+  "availability": "T-Guide jest w fazie testów. Nagrania po polsku w aplikacji nie są jeszcze dostępne. Szczegóły dotyczące publicznego pobrania pojawią się tutaj.",
+  "updates": "Śledź informacje o premierze (RSS, po angielsku)",
+  "technical": "Dokumentacja techniczna (po angielsku)",
+  "credits": "Zdjęcie i mapa",
+  "photoCredit": "Zdjęcie Teide autorstwa Jamie Street",
+  "mapCredit": "Linia brzegowa według danych Natural Earth",
+  "home": "Strona główna T-Guide",
+  "sampleTitles": [
+    "Wulkan Arafo",
+    "Mury wokół plantacji bananów",
+    "Przeprawa ludu Guanches",
+    "Alcalá, wioska rybacka"
+  ],
+  "sampleTranscripts": [
+    "Jeśli chmury nie zasłaniają pasma górskiego po lewej stronie, spójrz w górę, w stronę grani. To niezwykle gładkie, czarne wzniesienie pośród poszarpanych skał to wulkan, który w 1705 roku pluł ogniem.",
+    "Rozejrzyj się. Ze wszystkich stron otaczają cię plantacje bananów. Przyznam, że to nie najładniejszy widok. Bananowce same w sobie są piękne i bardzo dekoracyjne. A jednak każdy z nich chowa się za wysokimi murami. Dziwne, prawda?",
+    "A jak właściwie lud Guanches przeprawił się przez ocean? Tego tak naprawdę nikt nie wie. Prawdopodobnie zbudowali prostą tratwę, kajak lub prymitywne czółno. Najkrótsza odległość między Wyspami Kanaryjskimi a wybrzeżem Afryki wynosi przecież tylko sto kilometrów!",
+    "Witaj w Alcalá! Alcalá była kiedyś maleńką wioską rybacką. Dziś to spokojna nadmorska miejscowość, w której naprawdę warto spędzić dzień na plaży."
+  ]
+}
