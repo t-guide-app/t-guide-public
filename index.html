@@ -9,8 +9,8 @@
   <link rel="canonical" href="https://t-guide.app/">
   <link rel="alternate" href="updates.xml" type="application/rss+xml" title="T-Guide launch updates">
   <link rel="icon" href="assets/site/mascot.webp" type="image/webp">
-  <link rel="stylesheet" href="assets/site/site.css">
-  <script src="assets/site/player.js" defer></script>
+  <link rel="stylesheet" href="assets/site/site.css?v=2">
+  <script src="assets/site/player.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,21 +53,10 @@
               <span>Arafo volcano</span>
               <span class="audio-language">English</span>
             </div>
-            <audio id="sample-audio" controls preload="metadata" aria-label="Arafo volcano guide preview">
+            <audio controls preload="metadata" aria-label="Arafo volcano" data-duration="14.35">
               <source src="assets/site/arafo-preview.mp3" type="audio/mpeg">
               <a href="assets/site/arafo-preview.mp3">Open the audio sample</a>
             </audio>
-            <div class="player" id="sample-player" hidden>
-              <button id="sample-toggle" class="player-toggle" type="button" aria-label="Play sample">
-                <span class="play-icon" aria-hidden="true"></span>
-              </button>
-              <div class="player-track">
-                <label class="sr-only" for="sample-position">Playback position in seconds</label>
-                <input type="range" id="sample-position" min="0" max="14.35" value="0" step="0.05">
-                <div class="player-time"><span id="sample-elapsed">0:00</span><span id="sample-total">0:14</span></div>
-              </div>
-            </div>
-            <p class="player-message" id="sample-message" role="status" hidden></p>
           </div>
 
           <details class="transcript">
@@ -83,7 +72,73 @@
           </figcaption>
         </figure>
       </div>
+      <section class="shell more-samples" aria-labelledby="more-samples-heading">
+        <h2 id="more-samples-heading">More from the guide</h2>
+        <div class="sample-grid">
+          <article class="sample" aria-labelledby="banana-title">
+            <div class="audio-card">
+              <div class="audio-details">
+                <h3 id="banana-title">Banana plantation walls</h3>
+                <span class="audio-language">English</span>
+              </div>
+              <audio controls preload="none" aria-label="Banana plantation walls" data-duration="21.94">
+                <source src="assets/site/banana-plantation-walls.mp3" type="audio/mpeg">
+                <a href="assets/site/banana-plantation-walls.mp3">Open the audio sample</a>
+              </audio>
+            </div>
+            <details class="transcript">
+              <summary>Read the transcript</summary>
+              <p>Take a look around you. You are completely surrounded by banana plantations. Now, I will admit, it is not exactly a pretty sight. Banana trees are naturally so gorgeous and decorative. Yet, every single banana tree is hiding behind high walls. How weird is that?</p>
+            </details>
+          </article>
+          <article class="sample" aria-labelledby="guanche-title">
+            <div class="audio-card">
+              <div class="audio-details">
+                <h3 id="guanche-title">The Guanche crossing</h3>
+                <span class="audio-language">English</span>
+              </div>
+              <audio controls preload="none" aria-label="The Guanche crossing" data-duration="19.53">
+                <source src="assets/site/guanche-crossing.mp3" type="audio/mpeg">
+                <a href="assets/site/guanche-crossing.mp3">Open the audio sample</a>
+              </audio>
+            </div>
+            <details class="transcript">
+              <summary>Read the transcript</summary>
+              <p>Now, how the Guanches actually crossed the ocean? Nobody really knows. They likely crafted some kind of basic raft, a kayak, or a primitive canoe. After all, the shortest distance between the Canary Islands and the African coast is only one hundred kilometers!</p>
+            </details>
+          </article>
+          <article class="sample" aria-labelledby="alcala-title">
+            <div class="audio-card">
+              <div class="audio-details">
+                <h3 id="alcala-title">Alcalá, a fishing village</h3>
+                <span class="audio-language">English</span>
+              </div>
+              <audio controls preload="none" aria-label="Alcalá, a fishing village" data-duration="11.37">
+                <source src="assets/site/alcala-fishing-village.mp3" type="audio/mpeg">
+                <a href="assets/site/alcala-fishing-village.mp3">Open the audio sample</a>
+              </audio>
+            </div>
+            <details class="transcript">
+              <summary>Read the transcript</summary>
+              <p>Welcome to Alcalá! Alcalá was once a tiny fishing village. It has grown into a laid-back coastal spot that’s genuinely worth considering for a beach day.</p>
+            </details>
+          </article>
+        </div>
+      </section>
     </section>
+
+    <template id="audio-controls">
+      <div class="player">
+        <button class="player-toggle" type="button">
+          <span class="play-icon" aria-hidden="true"></span>
+        </button>
+        <div class="player-track">
+          <input class="player-position" type="range" min="0" value="0" step="any">
+          <div class="player-time"><span class="player-elapsed"></span><span class="player-total"></span></div>
+        </div>
+      </div>
+      <p class="player-message" role="status" hidden></p>
+    </template>
 
     <section class="how" id="how" aria-labelledby="how-heading">
       <div class="shell">

@@ -1,10 +1,5 @@
-const audio = document.querySelector("#sample-audio");
-const player = document.querySelector("#sample-player");
-const toggle = document.querySelector("#sample-toggle");
-const position = document.querySelector("#sample-position");
-const elapsed = document.querySelector("#sample-elapsed");
-const total = document.querySelector("#sample-total");
-const message = document.querySelector("#sample-message");
+const samples = document.querySelectorAll(".audio-card audio");
+const controlsTemplate = document.querySelector("#audio-controls");
 
 function formatTime(seconds) {
   const wholeSeconds = Math.floor(seconds);
@@ -12,48 +7,70 @@ function formatTime(seconds) {
   return minutes + ":" + String(wholeSeconds % 60).padStart(2, "0");
 }
 
-function updatePlayer() {
-  const isPlaying = !audio.paused && !audio.ended;
-  toggle.dataset.playing = String(isPlaying);
-  toggle.setAttribute("aria-label", isPlaying ? "Pause sample" : "Play sample");
-  if (Number.isFinite(audio.duration)) {
-    position.max = String(audio.duration);
-    total.textContent = formatTime(audio.duration);
+function enhancePlayer(audio) {
+  const controls = controlsTemplate.content.cloneNode(true);
+  const toggle = controls.querySelector(".player-toggle");
+  const position = controls.querySelector(".player-position");
+  const elapsed = controls.querySelector(".player-elapsed");
+  const total = controls.querySelector(".player-total");
+  const message = controls.querySelector(".player-message");
+  const title = audio.getAttribute("aria-label");
+  const listedDuration = Number(audio.dataset.duration);
+
+  position.setAttribute("aria-label", "Playback position for " + title);
+
+  function updatePlayer() {
+    const isPlaying = !audio.paused && !audio.ended;
+    const durationLoaded = Number.isFinite(audio.duration);
+    const duration = durationLoaded ? audio.duration : listedDuration;
+    const elapsedText = formatTime(audio.currentTime);
+
+    toggle.dataset.playing = String(isPlaying);
+    toggle.setAttribute("aria-label", (isPlaying ? "Pause " : "Play ") + title);
+    position.max = String(duration);
+    position.disabled = !durationLoaded;
+    position.value = String(audio.currentTime);
+    position.setAttribute("aria-valuetext", elapsedText);
+    elapsed.textContent = elapsedText;
+    total.textContent = formatTime(duration);
   }
-  position.value = String(audio.currentTime);
-  position.setAttribute("aria-valuetext", formatTime(audio.currentTime));
-  elapsed.textContent = formatTime(audio.currentTime);
+
+  function reportPlaybackError() {
+    message.textContent = "The audio sample couldn’t play. You can read its transcript below.";
+    message.hidden = false;
+  }
+
+  toggle.addEventListener("click", async () => {
+    if (!audio.paused && !audio.ended) {
+      audio.pause();
+      return;
+    }
+
+    for (const otherSample of samples) {
+      if (otherSample !== audio && !otherSample.paused) otherSample.pause();
+    }
+
+    try {
+      if (audio.ended || audio.currentTime >= audio.duration) audio.currentTime = 0;
+      await audio.play();
+      message.hidden = true;
+    } catch (error) {
+      if (error.name !== "AbortError") reportPlaybackError();
+    }
+  });
+
+  position.addEventListener("input", () => {
+    if (Number.isFinite(audio.duration)) audio.currentTime = Number(position.value);
+  });
+
+  for (const event of ["loadedmetadata", "durationchange", "timeupdate", "play", "pause", "ended"]) {
+    audio.addEventListener(event, updatePlayer);
+  }
+  audio.addEventListener("error", reportPlaybackError);
+
+  updatePlayer();
+  audio.after(controls);
+  audio.hidden = true;
 }
 
-function reportPlaybackError() {
-  message.textContent = "The audio sample couldn’t play. You can read the transcript below.";
-  message.hidden = false;
-}
-
-toggle.addEventListener("click", async () => {
-  if (!audio.paused) {
-    audio.pause();
-    return;
-  }
-
-  try {
-    if (audio.ended) audio.currentTime = 0;
-    await audio.play();
-    message.hidden = true;
-  } catch {
-    reportPlaybackError();
-  }
-});
-
-position.addEventListener("input", () => {
-  if (Number.isFinite(audio.duration)) audio.currentTime = Number(position.value);
-});
-
-for (const event of ["loadedmetadata", "durationchange", "timeupdate", "play", "pause", "ended"]) {
-  audio.addEventListener(event, updatePlayer);
-}
-
-audio.addEventListener("error", reportPlaybackError);
-audio.hidden = true;
-player.hidden = false;
-updatePlayer();
+for (const sample of samples) enhancePlayer(sample);
