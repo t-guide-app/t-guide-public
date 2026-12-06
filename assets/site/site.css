@@ -133,8 +133,6 @@ button, input { font: inherit; }
 }
 
 .hero-content { padding-block: 4.8rem 6rem; }
-.hero-intro { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.25rem; }
-.hero-mascot { width: 37px; height: auto; mix-blend-mode: screen; }
 .location, .eyebrow {
   margin: 0 0 1.32rem;
   font-weight: 750;
@@ -143,7 +141,7 @@ button, input { font: inherit; }
   text-transform: uppercase;
 }
 
-.location { margin: 0; color: #ffdd98; }
+.location { color: #ffdd98; }
 
 h1, h2, h3, p, figure { margin-top: 0; }
 h1 {
@@ -351,7 +349,6 @@ h2 {
   .hero-photo { object-position: 55% 60%; }
   .hero::after { background: linear-gradient(0deg, #0e2225fa 4%, #102529c7 49%, #16282b28 93%); }
   .hero-content { padding-block: 5rem 5.3rem; }
-  .hero-mascot { width: 30px; }
   .hero-description { max-width: 32ch; }
   h1 { font-size: clamp(3.05rem, 11vw, 4.25rem); }
   .hero-caption { inset: auto 0 20px; }

@@ -10,7 +10,7 @@
 {{alternates}}
   <link rel="alternate" href="/updates.xml" type="application/rss+xml" title="{{updates}}">
   <link rel="icon" href="/assets/site/mascot.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/site/site.css?v=3">
+  <link rel="stylesheet" href="/assets/site/site.css?v=4">
   <script src="/assets/site/player.js?v=3" defer></script>
 </head>
 <body>
@@ -18,6 +18,7 @@
   <header class="site-header">
     <div class="shell header-layout">
       <a class="brand" href="{{path}}" aria-label="{{home}}">
+        <img class="brand-mascot" src="/assets/site/mascot.webp" width="188" height="259" alt="">
         <img class="brand-wordmark" src="/assets/site/wordmark.webp" width="765" height="88" alt="T-Guide.app">
       </a>
       <nav class="section-nav" aria-label="{{navigation}}">
@@ -37,10 +38,7 @@
     <section class="hero" aria-labelledby="headline">
       <img class="hero-photo" src="/assets/site/teide-road.webp" width="1800" height="1010" alt="" fetchpriority="high">
       <div class="shell hero-content">
-        <div class="hero-intro">
-          <img class="hero-mascot" src="/assets/site/mascot.webp" width="188" height="259" alt="">
-          <p class="location">{{island}}</p>
-        </div>
+        <p class="location">{{island}}</p>
         <h1 id="headline">{{headline}}<br><em>{{headlineAccent}}</em></h1>
         <p class="hero-description">{{intro}}</p>
         <a class="button" href="#listen"><span class="play-icon" aria-hidden="true"></span>{{playSample}}</a>
