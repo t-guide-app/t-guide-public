@@ -282,6 +282,7 @@ h2 {
 }
 .more-samples h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
 .sample-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.navigation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sample .audio-card { max-width: none; }
 .sample h3 { margin: 0; font-size: 1rem; font-weight: 730; }
 .sample .transcript { margin-top: 0.6rem; padding-inline: 0.12rem; }

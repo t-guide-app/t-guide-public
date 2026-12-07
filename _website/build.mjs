@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -19,13 +19,17 @@ const clips = {
     ["arafo-preview.mp3", 14.35],
     ["banana-plantation-walls.mp3", 21.94],
     ["guanche-crossing.mp3", 19.53],
-    ["alcala-fishing-village.mp3", 11.37]
+    ["alcala-fishing-village.mp3", 11.37],
+    ["n_chafirdb_3.mp3", 6.336],
+    ["n_guazanord_3.mp3", 7.416]
   ],
   de: [
     ["de/arafo-volcano-preview.mp3", 15.28],
     ["de/banana-plantation-walls.mp3", 22.48],
     ["de/guanche-crossing.mp3", 21.61],
-    ["de/alcala-fishing-village.mp3", 12.42]
+    ["de/alcala-fishing-village.mp3", 12.42],
+    ["de/n_chafirdb_3.mp3", 5.808],
+    ["de/n_guazanord_3.mp3", 9.096]
   ]
 };
 const template = readFileSync(join(website, "home.html"), "utf8");
@@ -114,13 +118,20 @@ function renderEdition(edition, copy) {
     `            <p>${escapeHtml(body)}</p>`,
     "          </li>"
   ].join("\n")).join("\n");
+  const guideCards = [];
+  const navigationCards = [];
+  clips[edition.audio].slice(1).forEach(([file], index) => {
+    const cards = basename(file).startsWith("n_") ? navigationCards : guideCards;
+    cards.push(renderSample(edition, copy, index + 1));
+  });
   const parts = {
     alternates: [...editions.map(alternate), alternate({ tag: "x-default", path: "/" })].join("\n"),
     currentFlag: renderFlag(edition),
     languageLinks,
     steps,
     featuredCard: renderSample(edition, copy, 0),
-    sampleGrid: clips[edition.audio].slice(1).map((_, index) => renderSample(edition, copy, index + 1)).join("\n")
+    sampleGrid: guideCards.join("\n"),
+    navigationGrid: navigationCards.join("\n")
   };
   const names = {
     ...copy,

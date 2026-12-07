@@ -1,5 +1,5 @@
 {
-  "reviewedEnglishRevision": "8d36a1f06c700e39bcf5118810e1f771d09b4b763935eac43af28ad758206c83",
+  "reviewedEnglishRevision": "5255d4835ce17f663b37f374e3153cc65233b4cc02ed89ad6ab2b5ad9158c33d",
   "title": "T-Guide – audioprzewodnik dla kierowców na wyspie Tenerife",
   "description": "Posłuchaj opowieści o wyspie Tenerife, gdy mijasz miejsca, których dotyczą. Odkryj przykładowe nagrania z aplikacji T-Guide.",
   "skip": "Przejdź do treści",
@@ -19,6 +19,7 @@
   "routeTitle": "Z Costa Adeje na wybrzeże w okolicy Arafo",
   "routeDetail": "Przykładowa trasa · TF-1 na wschód",
   "moreSamples": "Więcej nagrań z przewodnika",
+  "navigationSamples": "Przykładowe komunikaty nawigacyjne",
   "transcript": "Przeczytaj zapis nagrania",
   "translatedTranscript": "Przeczytaj tłumaczenie nagrania",
   "openAudio": "Otwórz nagranie",
@@ -51,12 +52,16 @@
     "Wulkan Arafo",
     "Mury wokół plantacji bananów",
     "Przeprawa ludu Guanches",
-    "Alcalá, wioska rybacka"
+    "Alcalá, wioska rybacka",
+    "Rondo w Las Chafiras",
+    "Tunel koło Guaza"
   ],
   "sampleTranscripts": [
     "Jeśli chmury nie zasłaniają pasma górskiego po lewej stronie, spójrz w górę, w stronę grani. To niezwykle gładkie, czarne wzniesienie pośród poszarpanych skał to wulkan, który w 1705 roku pluł ogniem.",
     "Rozejrzyj się. Ze wszystkich stron otaczają cię plantacje bananów. Przyznam, że to nie najładniejszy widok. Bananowce same w sobie są piękne i bardzo dekoracyjne. A jednak każdy z nich chowa się za wysokimi murami. Dziwne, prawda?",
     "A jak właściwie lud Guanches przeprawił się przez ocean? Tego tak naprawdę nikt nie wie. Prawdopodobnie zbudowali prostą tratwę, kajak lub prymitywne czółno. Najkrótsza odległość między Wyspami Kanaryjskimi a wybrzeżem Afryki wynosi przecież tylko sto kilometrów!",
-    "Witaj w Alcalá! Alcalá była kiedyś maleńką wioską rybacką. Dziś to spokojna nadmorska miejscowość, w której naprawdę warto spędzić dzień na plaży."
+    "Witaj w Alcalá! Alcalá była kiedyś maleńką wioską rybacką. Dziś to spokojna nadmorska miejscowość, w której naprawdę warto spędzić dzień na plaży.",
+    "Pozostań na rondzie aż do trzeciego zjazdu – Arona, autostrada.",
+    "Zjedź teraz. Jedź prosto i przejedź przez tunel. W tunelu trzymaj się lewej strony – lewy pas."
   ]
 }

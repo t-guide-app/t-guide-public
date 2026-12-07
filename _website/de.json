@@ -1,5 +1,5 @@
 {
-  "reviewedEnglishRevision": "8d36a1f06c700e39bcf5118810e1f771d09b4b763935eac43af28ad758206c83",
+  "reviewedEnglishRevision": "5255d4835ce17f663b37f374e3153cc65233b4cc02ed89ad6ab2b5ad9158c33d",
   "title": "T-Guide – Der Audioguide für deine Fahrt durch Tenerife",
   "description": "Hör Geschichten über Tenerife, während du an den Orten vorbeifährst, von denen sie handeln. Entdecke die T-Guide-App mit einer Hörprobe.",
   "skip": "Zum Inhalt springen",
@@ -19,6 +19,7 @@
   "routeTitle": "Von Costa Adeje zur Küste bei Arafo",
   "routeDetail": "Beispielroute · TF-1 Richtung Osten",
   "moreSamples": "Weitere Hörproben",
+  "navigationSamples": "Hörproben zur Navigation",
   "transcript": "Wortlaut lesen",
   "translatedTranscript": "Deutsche Übersetzung lesen",
   "openAudio": "Hörprobe öffnen",
@@ -51,12 +52,16 @@
     "Der Vulkan von Arafo",
     "Die Mauern der Bananenplantagen",
     "Die Überfahrt der Guanches",
-    "Alcalá, ein Fischerdorf"
+    "Alcalá, ein Fischerdorf",
+    "Kreisverkehr in Las Chafiras",
+    "Tunnel bei Guaza"
   ],
   "sampleTranscripts": [
     "Wenn die Bergkette links wolkenfrei ist, schauen Sie einmal nach oben, in die Nähe des Kamms. Dieser auffallend glatte schwarze Hügel zwischen den zerklüfteten Felsen ist ein Vulkan, der 1705 Feuer gespuckt hat.",
     "Schauen Sie sich einmal um. Sie sind hier vollständig von Bananenplantagen umgeben. Nun, ich gebe zu, es ist nicht gerade ein schöner Anblick. Dabei sind Bananenstauden von Natur aus so wunderschön und dekorativ. Doch jede einzelne Bananenstaude versteckt sich hinter hohen Mauern – wie seltsam ist das denn?",
     "Nun … wie haben die Guanches eigentlich den Ozean überquert? Das weiß niemand so genau. Wahrscheinlich bauten sie so etwas wie ein einfaches Floß … ein Kajak … oder ein primitives Kanu. Schließlich … beträgt die kürzeste Entfernung zwischen den Kanarischen Inseln und der afrikanischen Küste nur hundert Kilometer!",
-    "Willkommen in Alcalá! Alcalá war einst ein winziges Fischerdorf und hat sich zu einem entspannten Küstenort entwickelt, der für einen Tag am Strand wirklich eine Überlegung wert ist."
+    "Willkommen in Alcalá! Alcalá war einst ein winziges Fischerdorf und hat sich zu einem entspannten Küstenort entwickelt, der für einen Tag am Strand wirklich eine Überlegung wert ist.",
+    "Bleiben Sie bis zur 3. Ausfahrt im Kreisverkehr – Arona, Autobahn.",
+    "Jetzt abfahren, geradeaus weiter, durch den Tunnel fahren. Im Tunnel links halten – linke Spur."
   ]
 }
