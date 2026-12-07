@@ -10,7 +10,7 @@
 {{alternates}}
   <link rel="alternate" href="/updates.xml" type="application/rss+xml" title="{{updates}}">
   <link rel="icon" href="/assets/site/mascot.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/site/site.css?v=6">
+  <link rel="stylesheet" href="/assets/site/site.css?v=7">
   <script src="/assets/site/player.js?v=3" defer></script>
 </head>
 <body>
@@ -65,13 +65,13 @@
       </div>
       <section class="shell more-samples" aria-labelledby="more-samples-heading">
         <h2 id="more-samples-heading">{{moreSamples}}</h2>
-        <div class="sample-grid">
+        <div class="sample-grid guide-grid">
 {{sampleGrid}}
         </div>
       </section>
       <section class="shell more-samples" id="navigation-samples" aria-labelledby="navigation-samples-heading">
         <h2 id="navigation-samples-heading">{{navigationSamples}}</h2>
-        <div class="sample-grid navigation-grid">
+        <div class="sample-grid">
 {{navigationGrid}}
         </div>
       </section>
@@ -96,8 +96,21 @@
         <ol class="drive-steps">
 {{steps}}
         </ol>
-        <p class="availability"><span aria-hidden="true"></span>{{availability}}</p>
-        <a class="updates-link" href="/updates.xml" hreflang="en">{{updates}}</a>
+        <section class="app-availability" id="app-availability" aria-labelledby="availability-heading">
+          <h3 id="availability-heading">{{appAvailability}}</h3>
+          <dl class="app-platforms">
+            <div>
+              <dt>Android <span>Google Play</span></dt>
+              <dd>{{androidAvailability}}</dd>
+            </div>
+            <div>
+              <dt>iPhone (iOS) <span>App Store</span></dt>
+              <dd>{{iosAvailability}}</dd>
+            </div>
+          </dl>
+          <p class="availability"><span aria-hidden="true"></span>{{availability}}</p>
+          <a class="updates-link" href="/updates.xml" hreflang="en">{{updates}}</a>
+        </section>
       </div>
     </section>
   </main>

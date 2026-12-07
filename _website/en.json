@@ -40,7 +40,10 @@
       "Navigation cues help you follow the route while you keep your attention on the road."
     ]
   ],
-  "availability": "T-Guide is in testing. Public download details will appear here when available.",
+  "appAvailability": "App availability",
+  "androidAvailability": "Internal testing for invited testers.",
+  "iosAvailability": "Release in preparation.",
+  "availability": "Public download links will appear here when available.",
   "updates": "Follow launch updates (RSS)",
   "technical": "Technical disclosures",
   "credits": "Photo and map",
@@ -53,7 +56,8 @@
     "The Guanche crossing",
     "Alcalá, a fishing village",
     "Las Chafiras roundabout",
-    "Guaza tunnel"
+    "Guaza tunnel",
+    "The road to Anaga"
   ],
   "sampleTranscripts": [
     "If the left-hand mountain range is clear of clouds, look up near the ridge. That remarkably smooth black mound among the jagged rock is a volcano which spit fire, back in 1705.",
@@ -61,6 +65,7 @@
     "Now, how the Guanches actually crossed the ocean? Nobody really knows. They likely crafted some kind of basic raft, a kayak, or a primitive canoe. After all, the shortest distance between the Canary Islands and the African coast is only one hundred kilometers!",
     "Welcome to Alcalá! Alcalá was once a tiny fishing village. It has grown into a laid-back coastal spot that’s genuinely worth considering for a beach day.",
     "Stay in the roundabout until you reach the third exit – Arona, motorway.",
-    "Exit now, keep straight, cross the tunnel. Inside the tunnel, keep left – left lane."
+    "Exit now, keep straight, cross the tunnel. Inside the tunnel, keep left – left lane.",
+    "Continuing north brings you straight into Tenerife’s historical and botanical heartland. This is the route toward the colonial towns and the laurel forests of the Anaga mountain range."
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "reviewedEnglishRevision": "5255d4835ce17f663b37f374e3153cc65233b4cc02ed89ad6ab2b5ad9158c33d",
+  "reviewedEnglishRevision": "2ce5eb7171177f3ccd3b5001b7fd5d4a3f386c4209a67beff981bd7694622cb6",
   "title": "T-Guide – audioprzewodnik dla kierowców na wyspie Tenerife",
   "description": "Posłuchaj opowieści o wyspie Tenerife, gdy mijasz miejsca, których dotyczą. Odkryj przykładowe nagrania z aplikacji T-Guide.",
   "skip": "Przejdź do treści",
@@ -41,7 +41,10 @@
       "Komunikaty głosowe pomagają trzymać się trasy i skupić uwagę na drodze."
     ]
   ],
-  "availability": "T-Guide jest w fazie testów. Nagrania po polsku w aplikacji nie są jeszcze dostępne. Szczegóły dotyczące publicznego pobrania pojawią się tutaj.",
+  "appAvailability": "Dostępność aplikacji",
+  "androidAvailability": "Testy wewnętrzne na zaproszenie.",
+  "iosAvailability": "Trwają przygotowania do wydania.",
+  "availability": "Nagrania po polsku w aplikacji nie są jeszcze dostępne. Linki do pobrania pojawią się tu po publicznym udostępnieniu aplikacji.",
   "updates": "Śledź informacje o premierze (RSS, po angielsku)",
   "technical": "Dokumentacja techniczna (po angielsku)",
   "credits": "Zdjęcie i mapa",
@@ -54,7 +57,8 @@
     "Przeprawa ludu Guanches",
     "Alcalá, wioska rybacka",
     "Rondo w Las Chafiras",
-    "Tunel koło Guaza"
+    "Tunel koło Guaza",
+    "Droga do Anaga"
   ],
   "sampleTranscripts": [
     "Jeśli chmury nie zasłaniają pasma górskiego po lewej stronie, spójrz w górę, w stronę grani. To niezwykle gładkie, czarne wzniesienie pośród poszarpanych skał to wulkan, który w 1705 roku pluł ogniem.",
@@ -62,6 +66,7 @@
     "A jak właściwie lud Guanches przeprawił się przez ocean? Tego tak naprawdę nikt nie wie. Prawdopodobnie zbudowali prostą tratwę, kajak lub prymitywne czółno. Najkrótsza odległość między Wyspami Kanaryjskimi a wybrzeżem Afryki wynosi przecież tylko sto kilometrów!",
     "Witaj w Alcalá! Alcalá była kiedyś maleńką wioską rybacką. Dziś to spokojna nadmorska miejscowość, w której naprawdę warto spędzić dzień na plaży.",
     "Pozostań na rondzie aż do trzeciego zjazdu – Arona, autostrada.",
-    "Zjedź teraz. Jedź prosto i przejedź przez tunel. W tunelu trzymaj się lewej strony – lewy pas."
+    "Zjedź teraz. Jedź prosto i przejedź przez tunel. W tunelu trzymaj się lewej strony – lewy pas.",
+    "Jadąc dalej na północ, trafisz prosto do historycznego i botanicznego serca wyspy Tenerife. Tędy dotrzesz do kolonialnych miasteczek i lasów wawrzynowych w górach Anaga."
   ]
 }

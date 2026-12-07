@@ -9,10 +9,10 @@ const origin = "https://t-guide.app";
 const check = process.argv.includes("--check");
 const assetRoot = "/assets/site/";
 const editions = [
-  { code: "en", tag: "en", name: "English", flag: "gb", path: "/", audio: "en", audioLabel: "English" },
-  { code: "de", tag: "de-DE", name: "Deutsch", flag: "de", path: "/de/", audio: "de", audioLabel: "Deutsch" },
-  { code: "pl", tag: "pl-PL", name: "Polski", flag: "pl", path: "/pl/", audio: "en", audioLabel: "Angielski" },
-  { code: "ko", tag: "ko-KR", name: "한국어", flag: "kr", path: "/ko/", audio: "en", audioLabel: "영어" }
+  { code: "en", tag: "en", name: "English", flag: "gb", path: "/", audio: "en", audioLabels: { en: "English" } },
+  { code: "de", tag: "de-DE", name: "Deutsch", flag: "de", path: "/de/", audio: "de", audioLabels: { en: "Englisch", de: "Deutsch" } },
+  { code: "pl", tag: "pl-PL", name: "Polski", flag: "pl", path: "/pl/", audio: "en", audioLabels: { en: "Angielski" } },
+  { code: "ko", tag: "ko-KR", name: "한국어", flag: "kr", path: "/ko/", audio: "en", audioLabels: { en: "영어" } }
 ];
 const clips = {
   en: [
@@ -21,7 +21,8 @@ const clips = {
     ["guanche-crossing.mp3", 19.53],
     ["alcala-fishing-village.mp3", 11.37],
     ["n_chafirdb_3.mp3", 6.336],
-    ["n_guazanord_3.mp3", 7.416]
+    ["n_guazanord_3.mp3", 7.416],
+    ["g_dr_choicesarafo_3_opt.mp3", 12.384]
   ],
   de: [
     ["de/arafo-volcano-preview.mp3", 15.28],
@@ -29,7 +30,8 @@ const clips = {
     ["de/guanche-crossing.mp3", 21.61],
     ["de/alcala-fishing-village.mp3", 12.42],
     ["de/n_chafirdb_3.mp3", 5.808],
-    ["de/n_guazanord_3.mp3", 9.096]
+    ["de/n_guazanord_3.mp3", 9.096],
+    ["g_dr_choicesarafo_3_opt.mp3", 12.384, "en"]
   ]
 };
 const template = readFileSync(join(website, "home.html"), "utf8");
@@ -69,7 +71,7 @@ function loadCopy(edition) {
 }
 
 function renderSample(edition, copy, index) {
-  const [file, duration] = clips[edition.audio][index];
+  const [file, duration, audioLanguage = edition.audio] = clips[edition.audio][index];
   if (!existsSync(join(root, assetRoot, file))) throw new Error("Missing audio file " + file);
   const url = escapeHtml(assetRoot + file);
   const title = escapeHtml(copy.sampleTitles[index]);
@@ -77,13 +79,13 @@ function renderSample(edition, copy, index) {
   const spacing = " ".repeat(featured ? 10 : 12);
   const element = featured ? "span" : "h3";
   const audioLanguageId = "sample-language-" + index;
-  const transcriptLabel = edition.audio === edition.code ? copy.transcript : copy.translatedTranscript;
+  const transcriptLabel = audioLanguage === edition.code ? copy.transcript : copy.translatedTranscript;
   const preload = featured ? "metadata" : "none";
   const audioCard = [
     '<div class="audio-card">',
     '  <div class="audio-details">',
     `    <${element} id="sample-title-${index}">${title}</${element}>`,
-    `    <span class="audio-language" id="${audioLanguageId}">${escapeHtml(edition.audioLabel)}</span>`,
+    `    <span class="audio-language" id="${audioLanguageId}">${escapeHtml(edition.audioLabels[audioLanguage])}</span>`,
     '  </div>',
     `  <audio controls preload="${preload}" aria-label="${title}" aria-describedby="${audioLanguageId}" data-duration="${duration}">`,
     `    <source src="${url}" type="audio/mpeg">`,
