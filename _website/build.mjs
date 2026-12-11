@@ -31,7 +31,7 @@ const clips = {
     ["de/alcala-fishing-village.mp3", 12.42],
     ["de/n_chafirdb_3.mp3", 5.808],
     ["de/n_guazanord_3.mp3", 9.096],
-    ["g_desert_4_0.mp3", 15.048, "en"]
+    ["de/g_desert_4_0.mp3", 16.896]
   ]
 };
 const template = readFileSync(join(website, "home.html"), "utf8");
