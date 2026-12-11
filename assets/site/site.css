@@ -300,6 +300,12 @@ h2 {
 }
 
 .route-caption span { color: #d5e0d2; font-size: 0.875rem; }
+.video-demo { padding-block: clamp(2.75rem, 6vw, 5rem); background: #193132; color: var(--white); }
+.video-demo-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.8fr); gap: 2rem; align-items: center; }
+.video-demo-copy { max-width: 40ch; line-height: 1.55; }
+.video-demo-copy a { color: #ffdd98; font-weight: 650; text-underline-offset: 3px; }
+.video-demo-copy :focus-visible { outline-color: var(--gold); }
+.video-demo video { display: block; width: min(100%, 15rem); aspect-ratio: 9 / 19.5; margin-inline: auto; border: 1px solid #faf8ec44; border-radius: 12px; background: var(--night); object-fit: contain; }
 .how { padding-block: clamp(3.5rem, 6.4vw, 5.85rem); background: #e5e9dd; }
 .how h2 { margin-bottom: 2rem; }
 
@@ -322,6 +328,8 @@ h2 {
 .app-platforms dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.7rem; font-weight: 730; }
 .app-platforms dt span, .app-platforms dd { color: #42564b; }
 .app-platforms dd { margin: 0.3rem 0 0; line-height: 1.55; }
+.app-platforms dd p { margin: 0; }
+.store-link { margin-top: 0.85rem; text-align: center; }
 .availability { display: flex; align-items: baseline; gap: 10px; margin: 0; color: #354c3c; line-height: 1.55; }
 .availability span { align-self: baseline; position: relative; top: -1px; background: #805a16; }
 .updates-link { display: inline-block; margin: 0.6rem 0 0 17px; color: #354c3c; font-weight: 650; text-underline-offset: 3px; }
@@ -350,6 +358,7 @@ h2 {
 }
 
 @media (max-width: 640px) {
+  .video-demo-layout { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .shell { width: calc(100% - 40px); }
   .header-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding-block: 0.7rem 0.35rem; }
   .brand { gap: 6px; }

@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="x-default" href="https://t-guide.app/">
   <link rel="alternate" href="/updates.xml" type="application/rss+xml" title="Follow launch updates (RSS)">
   <link rel="icon" href="/assets/site/mascot.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/site/site.css?v=7">
+  <link rel="stylesheet" href="/assets/site/site.css?v=20261211-video">
   <script src="/assets/site/player.js?v=3" defer></script>
 </head>
 <body>
@@ -27,6 +27,7 @@
       </a>
       <nav class="section-nav" aria-label="Main navigation">
         <a href="#listen">Listen</a>
+        <a href="#watch">Watch</a>
         <a href="#how">How it works</a>
       </nav>
       <details class="language-switch">
@@ -204,6 +205,19 @@
       <p class="player-message" role="status" hidden></p>
     </template>
 
+    <section class="video-demo" id="watch" aria-labelledby="watch-heading">
+      <div class="shell video-demo-layout">
+        <div class="video-demo-copy">
+          <h2 id="watch-heading">See T-Guide in action</h2>
+          <p>An English walkthrough of a development build, from setup to a guided drive.</p>
+          <a href="/assets/site/drive-demo-en.mp4">Open the video</a>
+        </div>
+        <video controls playsinline preload="none" poster="/assets/site/drive-demo-en.jpg" aria-labelledby="watch-heading">
+          <source src="/assets/site/drive-demo-en.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
     <section class="how" id="how" aria-labelledby="how-heading">
       <div class="shell">
         <h2 id="how-heading">How it works</h2>
@@ -226,14 +240,17 @@
           <dl class="app-platforms">
             <div>
               <dt>Android <span>Google Play</span></dt>
-              <dd>Internal testing for invited testers.</dd>
+              <dd>
+                <p>The free demo is available with English and German audio.</p>
+                <a class="button store-link" href="https://play.google.com/store/apps/details?id=com.tguide.modular">Get the free Android demo on Google Play</a>
+              </dd>
             </div>
             <div>
               <dt>iPhone (iOS) <span>App Store</span></dt>
               <dd>Release in preparation.</dd>
             </div>
           </dl>
-          <p class="availability"><span aria-hidden="true"></span>Public download links will appear here when available.</p>
+          <p class="availability"><span aria-hidden="true"></span>The iPhone download link will appear here after the App Store release.</p>
           <a class="updates-link" href="/updates.xml" hreflang="en">Follow launch updates (RSS)</a>
         </section>
       </div>

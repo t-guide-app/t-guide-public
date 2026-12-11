@@ -45,6 +45,30 @@ function escapeHtml(text) {
   })[char]);
 }
 
+function renderVideo(edition, copy) {
+  if (edition.code !== "en" && edition.code !== "de") return "";
+  const media = `${assetRoot}drive-demo-${edition.code}`;
+  const mp4 = `${media}.mp4`;
+  const poster = `${media}.jpg`;
+  for (const asset of [mp4, poster]) {
+    if (!existsSync(join(root, asset))) throw new Error("Missing drive demo asset " + asset);
+  }
+  return [
+    '    <section class="video-demo" id="watch" aria-labelledby="watch-heading">',
+    '      <div class="shell video-demo-layout">',
+    '        <div class="video-demo-copy">',
+    `          <h2 id="watch-heading">${escapeHtml(copy.videoTitle)}</h2>`,
+    `          <p>${escapeHtml(copy.videoIntro)}</p>`,
+    `          <a href="${mp4}">${escapeHtml(copy.videoOpen)}</a>`,
+    '        </div>',
+    `        <video controls playsinline preload="none" poster="${poster}" aria-labelledby="watch-heading">`,
+    `          <source src="${mp4}" type="video/mp4">`,
+    '        </video>',
+    '      </div>',
+    '    </section>'
+  ].join("\n");
+}
+
 function loadCopy(edition) {
   const copy = edition.code === "en"
     ? master
@@ -126,10 +150,13 @@ function renderEdition(edition, copy) {
     const cards = basename(file).startsWith("n_") ? navigationCards : guideCards;
     cards.push(renderSample(edition, copy, index + 1));
   });
+  const videoSection = renderVideo(edition, copy);
   const parts = {
     alternates: [...editions.map(alternate), alternate({ tag: "x-default", path: "/" })].join("\n"),
     currentFlag: renderFlag(edition),
     languageLinks,
+    videoSection,
+    videoNav: videoSection ? `        <a href="#watch">${escapeHtml(copy.watchVideo)}</a>` : "",
     steps,
     featuredCard: renderSample(edition, copy, 0),
     sampleGrid: guideCards.join("\n"),

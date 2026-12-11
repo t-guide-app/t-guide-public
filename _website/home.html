@@ -10,7 +10,7 @@
 {{alternates}}
   <link rel="alternate" href="/updates.xml" type="application/rss+xml" title="{{updates}}">
   <link rel="icon" href="/assets/site/mascot.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/site/site.css?v=7">
+  <link rel="stylesheet" href="/assets/site/site.css?v=20261211-video">
   <script src="/assets/site/player.js?v=3" defer></script>
 </head>
 <body>
@@ -23,6 +23,7 @@
       </a>
       <nav class="section-nav" aria-label="{{navigation}}">
         <a href="#listen">{{listen}}</a>
+{{videoNav}}
         <a href="#how">{{how}}</a>
       </nav>
       <details class="language-switch">
@@ -90,6 +91,8 @@
       <p class="player-message" role="status" hidden></p>
     </template>
 
+{{videoSection}}
+
     <section class="how" id="how" aria-labelledby="how-heading">
       <div class="shell">
         <h2 id="how-heading">{{how}}</h2>
@@ -101,7 +104,10 @@
           <dl class="app-platforms">
             <div>
               <dt>Android <span>Google Play</span></dt>
-              <dd>{{androidAvailability}}</dd>
+              <dd>
+                <p>{{androidAvailability}}</p>
+                <a class="button store-link" href="https://play.google.com/store/apps/details?id=com.tguide.modular">{{androidDemoLink}}</a>
+              </dd>
             </div>
             <div>
               <dt>iPhone (iOS) <span>App Store</span></dt>

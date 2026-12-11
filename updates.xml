@@ -6,6 +6,12 @@
     <description>Availability and release updates for T-Guide’s Tenerife driving guide.</description>
     <language>en</language>
     <item>
+      <title>Free T-Guide Android demo available</title>
+      <link>https://t-guide.app/#app-availability</link>
+      <guid isPermaLink="false">tag:t-guide.app,2026-12-11:android-demo</guid>
+      <description>The free Android demo is available on Google Play with English and German audio for supported routes in Tenerife.</description>
+    </item>
+    <item>
       <title>T-Guide is in testing</title>
       <link>https://t-guide.app/#how</link>
       <guid isPermaLink="false">tag:t-guide.app,2026-12-06:testing</guid>
