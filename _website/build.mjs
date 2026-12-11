@@ -22,7 +22,7 @@ const clips = {
     ["alcala-fishing-village.mp3", 11.37],
     ["n_chafirdb_3.mp3", 6.336],
     ["n_guazanord_3.mp3", 7.416],
-    ["g_dr_choicesarafo_3_opt.mp3", 12.384]
+    ["g_desert_4_0.mp3", 15.048]
   ],
   de: [
     ["de/arafo-volcano-preview.mp3", 15.28],
@@ -31,7 +31,7 @@ const clips = {
     ["de/alcala-fishing-village.mp3", 12.42],
     ["de/n_chafirdb_3.mp3", 5.808],
     ["de/n_guazanord_3.mp3", 9.096],
-    ["g_dr_choicesarafo_3_opt.mp3", 12.384, "en"]
+    ["g_desert_4_0.mp3", 15.048, "en"]
   ]
 };
 const template = readFileSync(join(website, "home.html"), "utf8");
