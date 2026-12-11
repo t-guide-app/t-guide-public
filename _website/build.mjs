@@ -53,16 +53,23 @@ function renderVideo(edition, copy) {
   for (const asset of [mp4, poster]) {
     if (!existsSync(join(root, asset))) throw new Error("Missing drive demo asset " + asset);
   }
+  const mediaUrl = asset => {
+    if (edition.code !== "de") return asset;
+    const revision = createHash("sha256").update(readFileSync(join(root, asset))).digest("hex").slice(0, 12);
+    return `${asset}?v=${revision}`;
+  };
+  const videoUrl = mediaUrl(mp4);
+  const posterUrl = mediaUrl(poster);
   return [
     '    <section class="video-demo" id="watch" aria-labelledby="watch-heading">',
     '      <div class="shell video-demo-layout">',
     '        <div class="video-demo-copy">',
     `          <h2 id="watch-heading">${escapeHtml(copy.videoTitle)}</h2>`,
     `          <p>${escapeHtml(copy.videoIntro)}</p>`,
-    `          <a href="${mp4}">${escapeHtml(copy.videoOpen)}</a>`,
+    `          <a href="${videoUrl}">${escapeHtml(copy.videoOpen)}</a>`,
     '        </div>',
-    `        <video controls playsinline preload="none" poster="${poster}" aria-labelledby="watch-heading">`,
-    `          <source src="${mp4}" type="video/mp4">`,
+    `        <video controls playsinline preload="none" poster="${posterUrl}" aria-labelledby="watch-heading">`,
+    `          <source src="${videoUrl}" type="video/mp4">`,
     '        </video>',
     '      </div>',
     '    </section>'
