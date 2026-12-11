@@ -54,7 +54,6 @@ function renderVideo(edition, copy) {
     if (!existsSync(join(root, asset))) throw new Error("Missing drive demo asset " + asset);
   }
   const mediaUrl = asset => {
-    if (edition.code !== "de") return asset;
     const revision = createHash("sha256").update(readFileSync(join(root, asset))).digest("hex").slice(0, 12);
     return `${asset}?v=${revision}`;
   };
