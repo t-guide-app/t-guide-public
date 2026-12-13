@@ -45,13 +45,14 @@ function escapeHtml(text) {
   })[char]);
 }
 
-function renderVideo(edition, copy) {
+function renderVideo(edition, copy, promo) {
   if (edition.code !== "en" && edition.code !== "de") return "";
-  const media = `${assetRoot}drive-demo-${edition.code}`;
+  const driveDemo = `${assetRoot}drive-demo-${edition.code}.mp4`;
+  const media = `${assetRoot}${promo ? "promo" : "drive-demo"}-${edition.code}`;
   const mp4 = `${media}.mp4`;
   const poster = `${media}.jpg`;
-  for (const asset of [mp4, poster]) {
-    if (!existsSync(join(root, asset))) throw new Error("Missing drive demo asset " + asset);
+  for (const asset of new Set([mp4, poster, driveDemo])) {
+    if (!existsSync(join(root, asset))) throw new Error("Missing video asset " + asset);
   }
   const mediaUrl = asset => {
     const revision = createHash("sha256").update(readFileSync(join(root, asset))).digest("hex").slice(0, 12);
@@ -60,12 +61,13 @@ function renderVideo(edition, copy) {
   const videoUrl = mediaUrl(mp4);
   const posterUrl = mediaUrl(poster);
   return [
-    '    <section class="video-demo" id="watch" aria-labelledby="watch-heading">',
+    `    <section class="video-demo${promo ? " video-demo--landscape" : ""}" id="watch" aria-labelledby="watch-heading">`,
     '      <div class="shell video-demo-layout">',
     '        <div class="video-demo-copy">',
     `          <h2 id="watch-heading">${escapeHtml(copy.videoTitle)}</h2>`,
-    `          <p>${escapeHtml(copy.videoIntro)}</p>`,
+    `          <p>${escapeHtml(promo?.intro ?? copy.videoIntro)}</p>`,
     `          <a href="${videoUrl}">${escapeHtml(copy.videoOpen)}</a>`,
+    ...(promo ? [`          <p><a href="${mediaUrl(driveDemo)}">${escapeHtml(promo.driveDemoLink)}</a></p>`] : []),
     '        </div>',
     `        <video controls playsinline preload="none" poster="${posterUrl}" aria-labelledby="watch-heading">`,
     `          <source src="${videoUrl}" type="video/mp4">`,
@@ -139,6 +141,8 @@ function renderFlag(edition) {
 }
 
 function renderEdition(edition, copy) {
+  const promoPath = join(website, `promo.${edition.code}.json`);
+  const promo = existsSync(promoPath) ? JSON.parse(readFileSync(promoPath, "utf8")) : null;
   const alternate = ({ tag, path }) => `  <link rel="alternate" hreflang="${tag}" href="${origin + path}">`;
   const languageLinks = editions.map(language => {
     const active = language.code === edition.code ? ' aria-current="page"' : "";
@@ -156,7 +160,7 @@ function renderEdition(edition, copy) {
     const cards = basename(file).startsWith("n_") ? navigationCards : guideCards;
     cards.push(renderSample(edition, copy, index + 1));
   });
-  const videoSection = renderVideo(edition, copy);
+  const videoSection = renderVideo(edition, copy, promo);
   const parts = {
     alternates: [...editions.map(alternate), alternate({ tag: "x-default", path: "/" })].join("\n"),
     currentFlag: renderFlag(edition),
@@ -171,6 +175,9 @@ function renderEdition(edition, copy) {
   const names = {
     ...copy,
     ...edition,
+    stylesheetRevision: promo
+      ? createHash("sha256").update(readFileSync(join(root, assetRoot, "site.css"))).digest("hex").slice(0, 12)
+      : "20261211-video",
     mapPath: assetRoot + (edition.code === "en" ? "arafo-map.webp" : "arafo-map-" + edition.code + ".webp"),
     canonical: origin + edition.path,
     featuredTitle: edition.code === "en" ? "The " + copy.sampleTitles[0] : copy.sampleTitles[0],

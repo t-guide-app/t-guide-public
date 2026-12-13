@@ -306,6 +306,8 @@ h2 {
 .video-demo-copy a { color: #ffdd98; font-weight: 650; text-underline-offset: 3px; }
 .video-demo-copy :focus-visible { outline-color: var(--gold); }
 .video-demo video { display: block; width: min(100%, 15rem); aspect-ratio: 9 / 19.5; margin-inline: auto; border: 1px solid #faf8ec44; border-radius: 12px; background: var(--night); object-fit: contain; }
+.video-demo--landscape .video-demo-layout { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); }
+.video-demo--landscape video { width: 100%; aspect-ratio: 16 / 9; }
 .how { padding-block: clamp(3.5rem, 6.4vw, 5.85rem); background: #e5e9dd; }
 .how h2 { margin-bottom: 2rem; }
 
@@ -358,7 +360,7 @@ h2 {
 }
 
 @media (max-width: 640px) {
-  .video-demo-layout { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .video-demo-layout, .video-demo--landscape .video-demo-layout { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .shell { width: calc(100% - 40px); }
   .header-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding-block: 0.7rem 0.35rem; }
   .brand { gap: 6px; }
