@@ -26,8 +26,8 @@
         <img class="brand-wordmark" src="/assets/site/wordmark.webp" width="765" height="88" alt="T-Guide.app">
       </a>
       <nav class="section-nav" aria-label="Hauptnavigation">
-        <a href="#listen">Hörproben</a>
         <a href="#watch">Video</a>
+        <a href="#listen">Hörproben</a>
         <a href="#how">So funktioniert’s</a>
       </nav>
       <details class="language-switch">
@@ -52,6 +52,20 @@
         <a class="button" href="#listen"><span class="play-icon" aria-hidden="true"></span>Hörprobe anhören</a>
       </div>
       <div class="shell hero-caption"><span aria-hidden="true"></span>Straße zum Teide</div>
+    </section>
+
+    <section class="video-demo video-demo--landscape" id="watch" aria-labelledby="watch-heading">
+      <div class="shell video-demo-layout">
+        <div class="video-demo-copy">
+          <h2 id="watch-heading">T-Guide in Aktion</h2>
+          <p>Die T-Guide-Demoversion zeigt eine Fahrt auf Hibi Primary West mit Geschichten und gesprochenen Fahrhinweisen passend zum Standort.</p>
+          <a href="/assets/site/promo-de.mp4?v=ce3a49b23771">Video öffnen</a>
+          <p><a href="/assets/site/drive-demo-de.mp4?v=eaf1ed17c44d">Bildschirmaufnahme der Fahrt auf Hibi Primary West ansehen</a></p>
+        </div>
+        <video controls playsinline preload="none" poster="/assets/site/promo-de.jpg?v=1010b8dcead8" aria-labelledby="watch-heading">
+          <source src="/assets/site/promo-de.mp4?v=ce3a49b23771" type="video/mp4">
+        </video>
+      </div>
     </section>
 
     <section class="listen" id="listen" aria-labelledby="listen-heading">
@@ -204,20 +218,6 @@
       </div>
       <p class="player-message" role="status" hidden></p>
     </template>
-
-    <section class="video-demo video-demo--landscape" id="watch" aria-labelledby="watch-heading">
-      <div class="shell video-demo-layout">
-        <div class="video-demo-copy">
-          <h2 id="watch-heading">T-Guide in Aktion</h2>
-          <p>Die T-Guide-Demoversion zeigt eine Fahrt auf Hibi Primary West mit Geschichten und gesprochenen Fahrhinweisen passend zum Standort.</p>
-          <a href="/assets/site/promo-de.mp4?v=ce3a49b23771">Video öffnen</a>
-          <p><a href="/assets/site/drive-demo-de.mp4?v=eaf1ed17c44d">Bildschirmaufnahme der Fahrt auf Hibi Primary West ansehen</a></p>
-        </div>
-        <video controls playsinline preload="none" poster="/assets/site/promo-de.jpg?v=1010b8dcead8" aria-labelledby="watch-heading">
-          <source src="/assets/site/promo-de.mp4?v=ce3a49b23771" type="video/mp4">
-        </video>
-      </div>
-    </section>
 
     <section class="how" id="how" aria-labelledby="how-heading">
       <div class="shell">
