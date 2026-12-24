@@ -46,9 +46,11 @@
             <div class="hero-radio-window">
               <p class="hero-radio-copy" id="opening-host-text">{{radioLine}}</p>
             </div>
-            <button type="button" class="hero-radio-motion" data-pause="{{pauseRadio}}" data-resume="{{resumeRadio}}" hidden></button>
-          </div>
+            <div class="hero-radio-controls">
 {{openingAudio}}
+              <button type="button" class="hero-radio-motion" data-pause="{{pauseRadio}}" data-resume="{{resumeRadio}}" hidden></button>
+            </div>
+          </div>
         </div>
         <p class="hero-description">{{intro}}</p>
         <a class="button" href="#listen"><span class="play-icon" aria-hidden="true"></span>{{playSample}}</a>

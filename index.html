@@ -14,8 +14,8 @@
   <link rel="alternate" hreflang="x-default" href="https://t-guide.app/">
   <link rel="alternate" href="/updates.xml" type="application/rss+xml" title="Follow launch updates (RSS)">
   <link rel="icon" href="/assets/site/mascot.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/site/site.css?v=bb84f7888709">
-  <script src="/assets/site/player.js?v=b411c220276f" defer></script>
+  <link rel="stylesheet" href="/assets/site/site.css?v=1fb76eed496c">
+  <script src="/assets/site/player.js?v=ba8381df0f02" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,14 +53,13 @@
             <div class="hero-radio-window">
               <p class="hero-radio-copy" id="opening-host-text">Ever wondered if your favorite small-town radio host could be your tour guide on Tenerife? Actually, why not?</p>
             </div>
-            <button type="button" class="hero-radio-motion" data-pause="Pause scrolling text" data-resume="Resume scrolling text" hidden></button>
-          </div>
-          <div class="audio-card hero-radio-audio">
-            <span>Opening narration</span>
-            <audio controls preload="none" aria-label="the opening narration" aria-describedby="opening-host-text" data-duration="7.464" data-error-message="The opening audio is unavailable. You can read it in the banner.">
-              <source src="/assets/site/opening_host.mp3" type="audio/mpeg">
-              <a href="/assets/site/opening_host.mp3">Open the narration</a>
-            </audio>
+            <div class="hero-radio-controls">
+              <audio id="opening-host-audio" preload="none" aria-describedby="opening-host-text" hidden>
+                <source src="/assets/site/opening_host.mp3" type="audio/mpeg">
+              </audio>
+              <button type="button" class="hero-radio-stop" hidden>Stop narration</button>
+              <button type="button" class="hero-radio-motion" data-pause="Pause scrolling text" data-resume="Resume scrolling text" hidden></button>
+            </div>
           </div>
         </div>
         <p class="hero-description">T-Guide plays local stories as you reach the places they’re about, with spoken directions along the way.</p>
@@ -80,6 +79,18 @@
         <video controls playsinline preload="none" poster="/assets/site/promo-en.jpg?v=1010b8dcead8" aria-labelledby="watch-heading">
           <source src="/assets/site/promo-en.mp4?v=5a29e1ead42a" type="video/mp4">
         </video>
+      </div>
+      <div class="shell">
+        <details class="transcript" id="promo-transcript">
+          <summary>Read the promo narration</summary>
+          <p>Hey there… good to have you on the road with me.</p>
+          <p>You’ve got T-GUIDE, the studio host on your speakers... and I’ve got my focus on the exact stretch of highway beneath your wheels right now…</p>
+          <p>And on the scenery,... with the stories, hiding... in plain sight out there.</p>
+          <p>... As you pass that ridge... that old stone wall... or a quiet valley you might otherwise breeze right past, I’ll lean into the mic, and share a little story of what makes this place tick—its history, the way the landscape was shaped... the local life—</p>
+          <p>and sure, I’ll point you along the way whenever the next turn comes up.</p>
+          <p>... If you’re moving quick, I’ll keep it tight. If you’re taking your time, we can linger a little longer. And when there’s nothing to say, I’ll step back and let the road and the scenery do the talking.</p>
+          <p>... Take your time! we’ve got Tenerife all ahead of us!</p>
+        </details>
       </div>
     </section>
 

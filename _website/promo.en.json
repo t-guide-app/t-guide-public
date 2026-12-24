@@ -1,4 +1,14 @@
 {
   "intro": "See the T-Guide demonstrator on Hibi Primary West, with GPS-triggered stories and spoken directions.",
-  "driveDemoLink": "Open the Hibi Primary West screen recording"
+  "driveDemoLink": "Open the Hibi Primary West screen recording",
+  "transcriptLabel": "Read the promo narration",
+  "transcript": [
+    "Hey there… good to have you on the road with me.",
+    "You’ve got T-GUIDE, the studio host on your speakers... and I’ve got my focus on the exact stretch of highway beneath your wheels right now…",
+    "And on the scenery,... with the stories, hiding... in plain sight out there.",
+    "... As you pass that ridge... that old stone wall... or a quiet valley you might otherwise breeze right past, I’ll lean into the mic, and share a little story of what makes this place tick—its history, the way the landscape was shaped... the local life—",
+    "and sure, I’ll point you along the way whenever the next turn comes up.",
+    "... If you’re moving quick, I’ll keep it tight. If you’re taking your time, we can linger a little longer. And when there’s nothing to say, I’ll step back and let the road and the scenery do the talking.",
+    "... Take your time! we’ve got Tenerife all ahead of us!"
+  ]
 }

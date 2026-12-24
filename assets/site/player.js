@@ -39,7 +39,7 @@ function enhancePlayer(audio) {
   }
 
   function reportPlaybackError() {
-    message.textContent = audio.dataset.errorMessage ?? playerCopy.error;
+    message.textContent = playerCopy.error;
     message.hidden = false;
   }
 
@@ -83,6 +83,46 @@ function enhancePlayer(audio) {
 }
 
 for (const sample of samples) enhancePlayer(sample);
+
+const openingAudio = document.querySelector("#opening-host-audio");
+if (openingAudio) {
+  const stopButton = document.querySelector(".hero-radio-stop");
+  let mayStart = true;
+
+  function cancelOpening() {
+    mayStart = false;
+    document.removeEventListener("click", retryOpening);
+  }
+
+  function retryOpening(event) {
+    if (!event.isTrusted || event.target.closest("a, button, summary, audio, video, input, select, textarea, [contenteditable]")) return;
+    cancelOpening();
+    openingAudio.play().catch(() => {});
+  }
+
+  function updateOpeningControl() {
+    stopButton.hidden = openingAudio.paused || openingAudio.ended;
+  }
+
+  stopButton.addEventListener("click", () => {
+    cancelOpening();
+    openingAudio.pause();
+  });
+  for (const event of ["play", "pause", "ended", "error"]) {
+    openingAudio.addEventListener(event, updateOpeningControl);
+  }
+
+  document.addEventListener("play", event => {
+    if (event.target instanceof HTMLMediaElement && event.target !== openingAudio) {
+      cancelOpening();
+      openingAudio.pause();
+    }
+  }, true);
+
+  openingAudio.play().catch(error => {
+    if (mayStart && error.name === "NotAllowedError") document.addEventListener("click", retryOpening);
+  });
+}
 
 const radioBanner = document.querySelector(".hero-radio-banner");
 if (radioBanner) {

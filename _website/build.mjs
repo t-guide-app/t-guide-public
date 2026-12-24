@@ -57,6 +57,10 @@ function renderVideo(edition, copy, promo) {
   for (const asset of new Set([mp4, poster, driveDemo])) {
     if (!existsSync(join(root, asset))) throw new Error("Missing video asset " + asset);
   }
+  if (promo && (!promo.transcriptLabel?.trim() || !Array.isArray(promo.transcript) ||
+      !promo.transcript.length || promo.transcript.some(paragraph => !paragraph?.trim()))) {
+    throw new Error("Missing promo narration transcript for " + edition.name);
+  }
   const mediaUrl = asset => `${asset}?v=${assetRevision(asset)}`;
   const videoUrl = mediaUrl(mp4);
   const posterUrl = mediaUrl(poster);
@@ -73,6 +77,14 @@ function renderVideo(edition, copy, promo) {
     `          <source src="${videoUrl}" type="video/mp4">`,
     '        </video>',
     '      </div>',
+    ...(promo ? [
+      '      <div class="shell">',
+      '        <details class="transcript" id="promo-transcript">',
+      `          <summary>${escapeHtml(promo.transcriptLabel)}</summary>`,
+      ...promo.transcript.map(paragraph => `          <p>${escapeHtml(paragraph)}</p>`),
+      '        </details>',
+      '      </div>'
+    ] : []),
     '    </section>'
   ].join("\n");
 }
@@ -82,13 +94,10 @@ function renderOpeningAudio(edition) {
   const url = `${assetRoot}opening_host.mp3`;
   if (!existsSync(join(root, url))) throw new Error("Missing opening audio " + url);
   return [
-    '          <div class="audio-card hero-radio-audio">',
-    '            <span>Opening narration</span>',
-    '            <audio controls preload="none" aria-label="the opening narration" aria-describedby="opening-host-text" data-duration="7.464" data-error-message="The opening audio is unavailable. You can read it in the banner.">',
-    `              <source src="${url}" type="audio/mpeg">`,
-    `              <a href="${url}">Open the narration</a>`,
-    '            </audio>',
-    '          </div>'
+    '              <audio id="opening-host-audio" preload="none" aria-describedby="opening-host-text" hidden>',
+    `                <source src="${url}" type="audio/mpeg">`,
+    '              </audio>',
+    '              <button type="button" class="hero-radio-stop" hidden>Stop narration</button>'
   ].join("\n");
 }
 
