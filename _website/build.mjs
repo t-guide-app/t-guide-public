@@ -91,8 +91,9 @@ function renderVideo(edition, copy, promo) {
 
 function renderOpeningAudio(edition) {
   if (edition.code !== "en") return "";
-  const url = `${assetRoot}opening_host.mp3`;
-  if (!existsSync(join(root, url))) throw new Error("Missing opening audio " + url);
+  const asset = `${assetRoot}opening_host.mp3`;
+  if (!existsSync(join(root, asset))) throw new Error("Missing opening audio " + asset);
+  const url = `${asset}?v=${assetRevision(asset)}`;
   return [
     '              <audio id="opening-host-audio" preload="none" aria-describedby="opening-host-text" hidden>',
     `                <source src="${url}" type="audio/mpeg">`,
