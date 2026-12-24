@@ -39,7 +39,7 @@ function enhancePlayer(audio) {
   }
 
   function reportPlaybackError() {
-    message.textContent = playerCopy.error;
+    message.textContent = audio.dataset.errorMessage ?? playerCopy.error;
     message.hidden = false;
   }
 
@@ -83,3 +83,34 @@ function enhancePlayer(audio) {
 }
 
 for (const sample of samples) enhancePlayer(sample);
+
+const radioBanner = document.querySelector(".hero-radio-banner");
+if (radioBanner) {
+  const radioText = radioBanner.querySelector(".hero-radio-copy");
+  const motionButton = radioBanner.querySelector(".hero-radio-motion");
+  const motionPreference = matchMedia("(prefers-reduced-motion: no-preference)");
+  const track = document.createElement("div");
+  track.className = "hero-radio-track";
+  track.setAttribute("aria-hidden", "true");
+  for (let copy = 0; copy < 2; copy++) {
+    const text = document.createElement("span");
+    text.textContent = radioText.textContent;
+    track.append(text);
+  }
+  radioText.after(track);
+
+  let paused = false;
+  function updateMotion() {
+    const running = motionPreference.matches && !paused;
+    radioBanner.toggleAttribute("data-running", running);
+    motionButton.hidden = !motionPreference.matches;
+    motionButton.setAttribute("aria-label", running ? motionButton.dataset.pause : motionButton.dataset.resume);
+  }
+
+  motionButton.addEventListener("click", () => {
+    paused = !paused;
+    updateMotion();
+  });
+  motionPreference.addEventListener("change", updateMotion);
+  updateMotion();
+}

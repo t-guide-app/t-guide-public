@@ -1,5 +1,5 @@
 {
-  "reviewedEnglishRevision": "0f281493aa1c0117fe12587a159bcb0c018ae5910b870b9d8d8fd62191ae4111",
+  "reviewedEnglishRevision": "760746d56f0718a37b49cdea2642d7e9489736223e3d8865805031857755a50b",
   "title": "T-Guide – Tenerife 드라이브 오디오 가이드",
   "description": "Tenerife를 달리며 눈앞에 펼쳐지는 장소의 이야기를 들어 보세요. T-Guide 앱의 오디오 샘플을 만나 보세요.",
   "skip": "본문 바로가기",
@@ -11,6 +11,9 @@
   "island": "Tenerife, 카나리아 제도",
   "headline": "Tenerife를 달리며",
   "headlineAccent": "섬의 이야기를 들어 보세요.",
+  "radioLine": "동네 라디오에서 제일 좋아하는 진행자가 Tenerife 여행을 안내해 준다면 어떨까요? 생각해 보면 안 될 이유도 없죠.",
+  "pauseRadio": "흐르는 글자 멈추기",
+  "resumeRadio": "글자 다시 흐르게 하기",
   "intro": "T-Guide는 차로 지나는 곳마다 그곳의 이야기를 들려주고, 경로를 음성으로 안내합니다.",
   "playSample": "샘플 듣기",
   "heroLocation": "Teide 산으로 가는 길",

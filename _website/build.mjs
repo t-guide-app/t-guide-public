@@ -38,6 +38,9 @@ const template = readFileSync(join(website, "home.html"), "utf8");
 const masterFile = readFileSync(join(website, "en.json"), "utf8");
 const master = JSON.parse(masterFile);
 const masterRevision = createHash("sha256").update(JSON.stringify(master)).digest("hex");
+const assetRevision = asset => createHash("sha256").update(readFileSync(join(root, asset))).digest("hex").slice(0, 12);
+const stylesheetRevision = assetRevision(assetRoot + "site.css");
+const playerRevision = assetRevision(assetRoot + "player.js");
 
 function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, char => ({
@@ -54,10 +57,7 @@ function renderVideo(edition, copy, promo) {
   for (const asset of new Set([mp4, poster, driveDemo])) {
     if (!existsSync(join(root, asset))) throw new Error("Missing video asset " + asset);
   }
-  const mediaUrl = asset => {
-    const revision = createHash("sha256").update(readFileSync(join(root, asset))).digest("hex").slice(0, 12);
-    return `${asset}?v=${revision}`;
-  };
+  const mediaUrl = asset => `${asset}?v=${assetRevision(asset)}`;
   const videoUrl = mediaUrl(mp4);
   const posterUrl = mediaUrl(poster);
   return [
@@ -74,6 +74,21 @@ function renderVideo(edition, copy, promo) {
     '        </video>',
     '      </div>',
     '    </section>'
+  ].join("\n");
+}
+
+function renderOpeningAudio(edition) {
+  if (edition.code !== "en") return "";
+  const url = `${assetRoot}opening_host.mp3`;
+  if (!existsSync(join(root, url))) throw new Error("Missing opening audio " + url);
+  return [
+    '          <div class="audio-card hero-radio-audio">',
+    '            <span>Opening narration</span>',
+    '            <audio controls preload="none" aria-label="the opening narration" aria-describedby="opening-host-text" data-duration="7.464" data-error-message="The opening audio is unavailable. You can read it in the banner.">',
+    `              <source src="${url}" type="audio/mpeg">`,
+    `              <a href="${url}">Open the narration</a>`,
+    '            </audio>',
+    '          </div>'
   ].join("\n");
 }
 
@@ -165,6 +180,7 @@ function renderEdition(edition, copy) {
     alternates: [...editions.map(alternate), alternate({ tag: "x-default", path: "/" })].join("\n"),
     currentFlag: renderFlag(edition),
     languageLinks,
+    openingAudio: renderOpeningAudio(edition),
     videoSection,
     videoNav: videoSection ? `        <a href="#watch">${escapeHtml(copy.watchVideo)}</a>` : "",
     steps,
@@ -175,9 +191,8 @@ function renderEdition(edition, copy) {
   const names = {
     ...copy,
     ...edition,
-    stylesheetRevision: promo
-      ? createHash("sha256").update(readFileSync(join(root, assetRoot, "site.css"))).digest("hex").slice(0, 12)
-      : "20261211-video",
+    stylesheetRevision,
+    playerRevision,
     mapPath: assetRoot + (edition.code === "en" ? "arafo-map.webp" : "arafo-map-" + edition.code + ".webp"),
     canonical: origin + edition.path,
     featuredTitle: edition.code === "en" ? "The " + copy.sampleTitles[0] : copy.sampleTitles[0],

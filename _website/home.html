@@ -11,7 +11,7 @@
   <link rel="alternate" href="/updates.xml" type="application/rss+xml" title="{{updates}}">
   <link rel="icon" href="/assets/site/mascot.webp" type="image/webp">
   <link rel="stylesheet" href="/assets/site/site.css?v={{stylesheetRevision}}">
-  <script src="/assets/site/player.js?v=3" defer></script>
+  <script src="/assets/site/player.js?v={{playerRevision}}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">{{skip}}</a>
@@ -41,6 +41,15 @@
       <div class="shell hero-content">
         <p class="location">{{island}}</p>
         <h1 id="headline">{{headline}}<br><em>{{headlineAccent}}</em></h1>
+        <div class="hero-radio" id="opening-host">
+          <div class="hero-radio-banner">
+            <div class="hero-radio-window">
+              <p class="hero-radio-copy" id="opening-host-text">{{radioLine}}</p>
+            </div>
+            <button type="button" class="hero-radio-motion" data-pause="{{pauseRadio}}" data-resume="{{resumeRadio}}" hidden></button>
+          </div>
+{{openingAudio}}
+        </div>
         <p class="hero-description">{{intro}}</p>
         <a class="button" href="#listen"><span class="play-icon" aria-hidden="true"></span>{{playSample}}</a>
       </div>

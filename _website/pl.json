@@ -1,5 +1,5 @@
 {
-  "reviewedEnglishRevision": "0f281493aa1c0117fe12587a159bcb0c018ae5910b870b9d8d8fd62191ae4111",
+  "reviewedEnglishRevision": "760746d56f0718a37b49cdea2642d7e9489736223e3d8865805031857755a50b",
   "title": "T-Guide – audioprzewodnik dla kierowców na wyspie Tenerife",
   "description": "Posłuchaj opowieści o wyspie Tenerife, gdy mijasz miejsca, których dotyczą. Odkryj przykładowe nagrania z aplikacji T-Guide.",
   "skip": "Przejdź do treści",
@@ -11,6 +11,9 @@
   "island": "Tenerife, Wyspy Kanaryjskie",
   "headline": "Rusz w drogę po Tenerife.",
   "headlineAccent": "Posłuchaj opowieści wyspy.",
+  "radioLine": "Przyszło ci kiedyś do głowy, że twój ulubiony prowadzący z lokalnego radia mógłby oprowadzić cię po wyspie Tenerife? A właściwie czemu nie?",
+  "pauseRadio": "Zatrzymaj przewijanie tekstu",
+  "resumeRadio": "Wznów przewijanie tekstu",
   "intro": "Podczas jazdy T-Guide opowiada o mijanych miejscach i podpowiada, którędy jechać.",
   "playSample": "Posłuchaj próbki",
   "heroLocation": "Droga na Teide",

@@ -165,6 +165,74 @@ h1 em {
 
 :lang(ko) h1, :lang(ko) h1 em { letter-spacing: -0.035em; word-break: keep-all; }
 
+.hero-radio { max-width: 48rem; margin-bottom: 1.35rem; }
+.hero-radio-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 52px;
+  padding: 0.2rem 0.35rem 0.2rem 0.9rem;
+  border: 1px solid #ffdd9866;
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 0.55rem;
+  background: #142423;
+  color: #fff0cd;
+  font-weight: 650;
+  line-height: 1.48;
+}
+
+.hero-radio-window { position: relative; overflow: hidden; container-type: inline-size; }
+.hero-radio-copy { margin: 0; padding-block: 0.4rem; }
+.hero-radio-track { display: none; }
+.hero-radio-motion {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 0.32rem;
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.hero-radio-motion:hover { background: #ffdd981f; }
+.hero-radio-motion::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-block: 5px solid transparent;
+  border-left: 8px solid currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-radio-banner[data-running] .hero-radio-copy {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .hero-radio-banner[data-running] .hero-radio-track {
+    display: flex;
+    width: max-content;
+    animation: hero-radio-scroll 24s linear infinite;
+  }
+
+  .hero-radio-track span { flex: none; min-width: 100cqi; padding-inline-end: 4.5rem; white-space: nowrap; }
+  .hero-radio-banner[data-running] .hero-radio-motion::before {
+    width: 10px;
+    height: 12px;
+    border: 0;
+    border-inline: 3px solid currentColor;
+  }
+}
+
+@keyframes hero-radio-scroll { to { transform: translateX(-50%); } }
+
 .hero-description {
   max-width: 440px;
   margin-bottom: 1.85rem;
@@ -243,6 +311,22 @@ h2 {
 .audio-details > span:first-child { font-weight: 730; }
 .audio-language { color: #d3ddc8; font-size: 0.875rem; }
 .audio-card audio { display: block; width: 100%; min-height: 41px; }
+.hero-radio-audio {
+  display: flex;
+  max-width: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.75rem;
+  margin-top: 0.45rem;
+  padding: 0;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.hero-radio-audio .player { width: min(12rem, 100%); }
+.hero-radio-audio audio { width: min(16rem, 100%); }
+.hero-radio-audio .player-message { flex-basis: 100%; }
 .player { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 12px; }
 .player-toggle {
   display: grid;
@@ -372,7 +456,7 @@ h2 {
   .hero { min-height: 590px; align-items: end; }
   .hero-photo { object-position: 55% 60%; }
   .hero::after { background: linear-gradient(0deg, #0e2225fa 4%, #102529c7 49%, #16282b28 93%); }
-  .hero-content { padding-block: 5rem 5.3rem; }
+  .hero-content { padding-block: 3.4rem 5.3rem; }
   .hero-description { max-width: 32ch; }
   h1 { font-size: clamp(3.05rem, 11vw, 4.25rem); }
   :lang(de) h1 { font-size: clamp(2.6rem, 11vw, 4.25rem); }
