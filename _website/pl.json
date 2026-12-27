@@ -1,5 +1,5 @@
 {
-  "reviewedEnglishRevision": "c58a790cce234bda09cd6411b0fd1f8e2a164e65760d713fea6e39a14ed0c5d7",
+  "reviewedEnglishRevision": "c66784cc862f6ef4c72eba59ba27aa290efb8e6dd15ba724d5431b2820e972e2",
   "title": "T-Guide | Audioprzewodnik na wycieczkę samochodem po Tenerife",
   "description": "T-Guide to powstający audioprzewodnik na wyspę Tenerife. Bezpłatne demo na Androida zawiera opowieści uruchamiane przez GPS i wskazówki głosowe po angielsku i niemiecku.",
   "skip": "Przejdź do treści",
@@ -52,7 +52,7 @@
       "Na obsługiwanych trasach wskazówki głosowe podpowiadają ci, którędy jechać."
     ]
   ],
-  "developmentStatus": "Pełna wycieczka jest jeszcze w przygotowaniu. Pracujemy nad tym, by opowieści lepiej dostosowywały się do przebiegu jazdy, a po zjechaniu z trasy można było wrócić do zwiedzania.",
+  "releaseForecastLabel": "Przewidywana data premiery",
   "appAvailability": "Dostępność aplikacji",
   "androidAvailability": "Bezpłatne demo na Androida działa na wybranych trasach na wyspie Tenerife i zawiera nagrania po angielsku oraz niemiecku.",
   "androidDemoLink": "Pobierz bezpłatną wersję demo na Androida z Google Play",

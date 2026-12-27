@@ -1,5 +1,5 @@
 {
-  "reviewedEnglishRevision": "c58a790cce234bda09cd6411b0fd1f8e2a164e65760d713fea6e39a14ed0c5d7",
+  "reviewedEnglishRevision": "c66784cc862f6ef4c72eba59ba27aa290efb8e6dd15ba724d5431b2820e972e2",
   "title": "T-Guide | Audioguide für Mietwagen-Touren auf Tenerife",
   "description": "T-Guide ist ein Audioguide für Mietwagen-Touren auf Tenerife. Die kostenlose Android-Demo bietet GPS-gestützte Geschichten und Fahrhinweise auf Englisch und Deutsch.",
   "skip": "Zum Inhalt springen",
@@ -52,7 +52,7 @@
       "Auf unterstützten Routen weisen dir gesprochene Fahrhinweise den Weg."
     ]
   ],
-  "developmentStatus": "Die vollständige Tour ist noch in Entwicklung. Wir arbeiten daran, die Erzählungen genauer an deinen Fahrtverlauf anzupassen und die Tour nach einem Umweg fortzusetzen.",
+  "releaseForecastLabel": "Voraussichtlicher Veröffentlichungstermin",
   "appAvailability": "Verfügbarkeit der App",
   "androidAvailability": "Die kostenlose Android-Demo bietet auf ausgewählten Routen auf Tenerife Audio auf Englisch und Deutsch.",
   "androidDemoLink": "Kostenlose Android-Demo bei Google Play herunterladen",

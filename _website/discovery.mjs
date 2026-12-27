@@ -99,7 +99,7 @@ export function demoSchema(copy) {
     url: `${origin}/`,
     name: "T-Guide",
     description: copy.description,
-    creativeWorkStatus: copy.developmentStatus,
+    creativeWorkStatus: "In development",
     applicationCategory: "TravelApplication",
     operatingSystem: "Android",
     inLanguage: ["en", "de"],

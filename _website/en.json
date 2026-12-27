@@ -51,7 +51,7 @@
       "On supported routes, spoken driving directions guide you along the way."
     ]
   ],
-  "developmentStatus": "The full tour is in development. We’re still working on narration that adapts more closely to your progress along the route and on resuming the tour after a detour.",
+  "releaseForecastLabel": "Forecasted release date",
   "appAvailability": "App availability",
   "androidAvailability": "The free Android demo covers supported routes on Tenerife and offers audio in English and German.",
   "androidDemoLink": "Get the free Android demo on Google Play",
