@@ -1,3 +1,9 @@
+---
+title: T-Guide Audio Stitcher — Method Description v1
+description: Public technical disclosure of T-Guide’s offline method for placing route-based narration around driving directions.
+canonical_url: https://t-guide.app/stitcher-method-v1.html
+---
+
 # T-Guide Audio Stitcher — Method Description v1
 
 ## Prior Art Notice
@@ -16,7 +22,7 @@ This document describes the architecture and operating principles of the T-Guide
 
 **Version:** 1.0  
 **System:** T-Guide route-based guided audio compiler  
-**Companion document:** [Parallel GPX Trigger Handling](parallel-gpx-trigger-v1.md)
+**Companion document:** [Parallel GPX Trigger Handling](https://t-guide.app/parallel-gpx-trigger-v1.html)
 
 ---
 

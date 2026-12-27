@@ -8,6 +8,14 @@ Route-based guided audio platform.
 
 Run `node _website/build.mjs` to regenerate the four static pages and `node _website/build.mjs --check` to verify the generated files. When the English revision changes, the generator identifies any edition whose copy still needs review. Update that edition’s `reviewedEnglishRevision` after reviewing its translation. Changing localized wording only changes that edition’s output.
 
+## Search discovery
+
+`_website/discovery.mjs` registers the public canonical URLs and groups translations of the same page. The build uses those groups for reciprocal `hreflang` and the XML sitemap. It also generates `robots.txt` and renders page and software metadata from the visible localized copy. The two existing Markdown disclosures use Jekyll for their HTML and declare their HTTPS canonicals in front matter.
+
+When a tourist-question or product page is approved for publication, register its canonical path and available translations as a new group. Give each edition its own title, description and visible source copy. Reuse `alternatesFor` for its HTML head and `renderPageSchema` with a Schema.org entity that represents what the page shows. Render the static HTML before adding the group to the sitemap. Set an `x-default` only when there is a real fallback page. Drafts stay outside the published tree.
+
+After deploying, check that each sitemap URL returns HTTP 200, declares its own HTTPS canonical and links back to any listed alternates. Keep Search Console and the robots sitemap directive pointed to `https://t-guide.app/sitemap.xml`.
+
 The language selector uses unmodified [Twemoji flag graphics](https://github.com/jdecked/twemoji/tree/v16.0.1) by Twitter and the Twemoji contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Public Technical Documentation

@@ -2,18 +2,16 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  alternatesFor, demoInstallUrl, demoSchema, disclosures, escapeMarkup as escapeHtml,
+  homeGroup, origin, renderPageSchema, renderRobots, renderSitemap
+} from "./discovery.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const website = join(root, "_website");
-const origin = "https://t-guide.app";
 const check = process.argv.includes("--check");
 const assetRoot = "/assets/site/";
-const editions = [
-  { code: "en", tag: "en", name: "English", flag: "gb", path: "/", audio: "en", audioLabels: { en: "English" } },
-  { code: "de", tag: "de-DE", name: "Deutsch", flag: "de", path: "/de/", audio: "de", audioLabels: { en: "Englisch", de: "Deutsch" } },
-  { code: "pl", tag: "pl-PL", name: "Polski", flag: "pl", path: "/pl/", audio: "en", audioLabels: { en: "Angielski" } },
-  { code: "ko", tag: "ko-KR", name: "한국어", flag: "kr", path: "/ko/", audio: "en", audioLabels: { en: "영어" } }
-];
+const editions = homeGroup.pages;
 const clips = {
   en: [
     ["arafo-preview.mp3", 14.35],
@@ -41,12 +39,6 @@ const masterRevision = createHash("sha256").update(JSON.stringify(master)).diges
 const assetRevision = asset => createHash("sha256").update(readFileSync(join(root, asset))).digest("hex").slice(0, 12);
 const stylesheetRevision = assetRevision(assetRoot + "site.css");
 const playerRevision = assetRevision(assetRoot + "player.js");
-
-function escapeHtml(text) {
-  return String(text).replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[char]);
-}
 
 function renderVideo(edition, copy, promo) {
   if (edition.code !== "en" && edition.code !== "de") return "";
@@ -168,7 +160,7 @@ function renderFlag(edition) {
 function renderEdition(edition, copy) {
   const promoPath = join(website, `promo.${edition.code}.json`);
   const promo = existsSync(promoPath) ? JSON.parse(readFileSync(promoPath, "utf8")) : null;
-  const alternate = ({ tag, path }) => `  <link rel="alternate" hreflang="${tag}" href="${origin + path}">`;
+  const alternate = ({ tag, url }) => `  <link rel="alternate" hreflang="${escapeHtml(tag)}" href="${escapeHtml(url)}">`;
   const languageLinks = editions.map(language => {
     const active = language.code === edition.code ? ' aria-current="page"' : "";
     return `          <a href="${language.path}" hreflang="${language.tag}" lang="${language.tag}"${active}>${renderFlag(language)}<span>${escapeHtml(language.name)}</span></a>`;
@@ -187,7 +179,10 @@ function renderEdition(edition, copy) {
   });
   const videoSection = renderVideo(edition, copy, promo);
   const parts = {
-    alternates: [...editions.map(alternate), alternate({ tag: "x-default", path: "/" })].join("\n"),
+    alternates: alternatesFor(homeGroup).map(alternate).join("\n"),
+    structuredData: renderPageSchema(edition, copy, demoSchema(copy)),
+    disclosureLinks: disclosures.map(({ path, title }) =>
+      `        <a href="${escapeHtml(path)}" hreflang="en" lang="en">${escapeHtml(title)}</a>`).join("\n"),
     currentFlag: renderFlag(edition),
     languageLinks,
     openingAudio: renderOpeningAudio(edition),
@@ -203,6 +198,7 @@ function renderEdition(edition, copy) {
     ...edition,
     stylesheetRevision,
     playerRevision,
+    demoInstallUrl,
     mapPath: assetRoot + (edition.code === "en" ? "arafo-map.webp" : "arafo-map-" + edition.code + ".webp"),
     canonical: origin + edition.path,
     featuredTitle: edition.code === "en" ? "The " + copy.sampleTitles[0] : copy.sampleTitles[0],
@@ -228,6 +224,10 @@ const pages = copies.map(({ edition, copy }) => ({
   file: join(root, edition.path, "index.html"),
   html: renderEdition(edition, copy)
 }));
+pages.push(
+  { file: join(root, "robots.txt"), html: renderRobots() },
+  { file: join(root, "sitemap.xml"), html: renderSitemap() }
+);
 for (const { file, html } of pages) {
   if (check) {
     if (!existsSync(file) || readFileSync(file, "utf8") !== html) {

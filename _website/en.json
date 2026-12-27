@@ -1,6 +1,6 @@
 {
-  "title": "T-Guide — An Audio Guide for Driving Tenerife",
-  "description": "Hear stories about Tenerife as you drive past the places they’re about. Listen to a sample from the T-Guide app.",
+  "title": "T-Guide | Tenerife Audio Guide for Self-Drive Tours",
+  "description": "T-Guide is a Tenerife driving audio guide in development. Its free Android demo offers GPS-triggered stories and spoken directions in English and German.",
   "skip": "Skip to content",
   "navigation": "Main navigation",
   "languages": "Website languages",
@@ -13,7 +13,7 @@
   "radioLine": "Ever wondered if your favorite small-town radio host could be your tour guide—right in your car radio, on Tenerife? Actually, why not?",
   "pauseRadio": "Pause scrolling text",
   "resumeRadio": "Resume scrolling text",
-  "intro": "T-Guide plays local stories as you reach the places they’re about, with spoken directions along the way.",
+  "intro": "T-Guide is being developed to turn a drive in your rental car into a professionally guided excursion on Tenerife, with local stories triggered by GPS and spoken driving directions.",
   "playSample": "Hear a sample",
   "heroLocation": "Road to Mount Teide",
   "videoTitle": "See T-Guide in action",
@@ -35,20 +35,21 @@
   "playbackError": "The audio sample couldn’t play. You can read its transcript below.",
   "steps": [
     [
-      "Set up before you drive",
-      "Choose your language and direction, then let T-Guide guide you from your pickup area to the route entrance."
+      "Get to the start",
+      "From a supported pickup area, the demo guides you to the start of your route."
     ],
     [
-      "Listen along the route",
-      "GPS cues bring in local stories as you reach the places they describe."
+      "Hear stories along the way",
+      "GPS cues play local stories based on the route you’re on, your location, and your direction of travel."
     ],
     [
       "Follow spoken directions",
-      "Navigation cues help you follow the route while you keep your attention on the road."
+      "On supported routes, spoken driving directions guide you along the way."
     ]
   ],
+  "developmentStatus": "The full tour is in development. We’re still working on narration that adapts more closely to your progress along the route and on resuming the tour after a detour.",
   "appAvailability": "App availability",
-  "androidAvailability": "The free demo is available with English and German audio.",
+  "androidAvailability": "The free Android demo covers supported routes on Tenerife and offers audio in English and German.",
   "androidDemoLink": "Get the free Android demo on Google Play",
   "iosAvailability": "Release in preparation.",
   "availability": "The iPhone download link will appear here after the App Store release.",

@@ -1,7 +1,7 @@
 {
-  "reviewedEnglishRevision": "e88ed7950cf07674bae609ac9413e4b784584a376d94a872337aad778e60ed2d",
-  "title": "T-Guide – audioprzewodnik dla kierowców na wyspie Tenerife",
-  "description": "Posłuchaj opowieści o wyspie Tenerife, gdy mijasz miejsca, których dotyczą. Odkryj przykładowe nagrania z aplikacji T-Guide.",
+  "reviewedEnglishRevision": "de31cced9e919f6c3eb1fa48e50880397293407ac958cf646e067879ac590a36",
+  "title": "T-Guide | Audioprzewodnik na wycieczkę samochodem po Tenerife",
+  "description": "T-Guide to powstający audioprzewodnik na wyspę Tenerife. Bezpłatne demo na Androida zawiera opowieści uruchamiane przez GPS i wskazówki głosowe po angielsku i niemiecku.",
   "skip": "Przejdź do treści",
   "navigation": "Nawigacja główna",
   "languages": "Wybierz język",
@@ -14,7 +14,7 @@
   "radioLine": "Przyszło ci kiedyś do głowy, że twój ulubiony prowadzący z lokalnego radia mógłby oprowadzić cię po wyspie Tenerife – prosto z twojego radia samochodowego? A właściwie czemu nie?",
   "pauseRadio": "Zatrzymaj przewijanie tekstu",
   "resumeRadio": "Wznów przewijanie tekstu",
-  "intro": "Podczas jazdy T-Guide opowiada o mijanych miejscach i podpowiada, którędy jechać.",
+  "intro": "T-Guide ma poprowadzić cię po wyspie Tenerife w wynajętym aucie jak profesjonalny przewodnik, z lokalnymi opowieściami i wskazówkami głosowymi.",
   "playSample": "Posłuchaj próbki",
   "heroLocation": "Droga na Teide",
   "videoTitle": "Zobacz T-Guide w akcji",
@@ -36,20 +36,21 @@
   "playbackError": "Nie udało się odtworzyć nagrania. Poniżej znajdziesz jego tłumaczenie.",
   "steps": [
     [
-      "Przygotuj się do jazdy",
-      "Wybierz język i kierunek jazdy. T-Guide poprowadzi cię z miejsca odbioru do początku trasy."
+      "Dotrzyj do początku trasy",
+      "Jeśli ruszasz z obszaru obsługiwanego przez demo, aplikacja poprowadzi cię do początku trasy."
     ],
     [
-      "Słuchaj po drodze",
-      "T-Guide korzysta z GPS, by odtwarzać opowieści w miejscach, których dotyczą."
+      "Słuchaj opowieści po drodze",
+      "Dzięki GPS demo odtwarza opowieści dopasowane do trasy, miejsca, w którym się znajdujesz, i kierunku jazdy."
     ],
     [
       "Kieruj się wskazówkami głosowymi",
-      "Komunikaty głosowe pomagają trzymać się trasy i skupić uwagę na drodze."
+      "Na obsługiwanych trasach wskazówki głosowe podpowiadają ci, którędy jechać."
     ]
   ],
+  "developmentStatus": "Pełna wycieczka jest jeszcze w przygotowaniu. Pracujemy nad tym, by opowieści lepiej dostosowywały się do przebiegu jazdy, a po zjechaniu z trasy można było wrócić do zwiedzania.",
   "appAvailability": "Dostępność aplikacji",
-  "androidAvailability": "Dostępna jest bezpłatna wersja demo z nagraniami po angielsku i niemiecku.",
+  "androidAvailability": "Bezpłatne demo na Androida działa na wybranych trasach na wyspie Tenerife i zawiera nagrania po angielsku oraz niemiecku.",
   "androidDemoLink": "Pobierz bezpłatną wersję demo na Androida z Google Play",
   "iosAvailability": "Trwają przygotowania do wydania.",
   "availability": "Nagrania po polsku w aplikacji nie są jeszcze dostępne. Link do pobrania wersji na iPhone’a pojawi się tu po jej udostępnieniu w App Store.",

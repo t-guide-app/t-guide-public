@@ -1,7 +1,7 @@
 {
-  "reviewedEnglishRevision": "e88ed7950cf07674bae609ac9413e4b784584a376d94a872337aad778e60ed2d",
-  "title": "T-Guide – Tenerife 드라이브 오디오 가이드",
-  "description": "Tenerife를 달리며 눈앞에 펼쳐지는 장소의 이야기를 들어 보세요. T-Guide 앱의 오디오 샘플을 만나 보세요.",
+  "reviewedEnglishRevision": "de31cced9e919f6c3eb1fa48e50880397293407ac958cf646e067879ac590a36",
+  "title": "T-Guide | Tenerife 렌터카 여행 오디오 가이드",
+  "description": "T-Guide는 개발 중인 Tenerife 렌터카 여행 가이드입니다. 무료 Android 데모는 GPS 기반 이야기와 음성 길 안내를 영어와 독일어로 제공합니다.",
   "skip": "본문 바로가기",
   "navigation": "주 메뉴",
   "languages": "언어 선택",
@@ -14,7 +14,7 @@
   "radioLine": "동네 라디오에서 제일 좋아하는 진행자가 차 안의 라디오로 Tenerife 여행을 안내해 준다면 어떨까요? 생각해 보면 안 될 이유도 없죠.",
   "pauseRadio": "흐르는 글자 멈추기",
   "resumeRadio": "글자 다시 흐르게 하기",
-  "intro": "T-Guide는 차로 지나는 곳마다 그곳의 이야기를 들려주고, 경로를 음성으로 안내합니다.",
+  "intro": "T-Guide는 렌터카로 Tenerife를 여행할 때 전문 가이드와 함께하는 듯한 드라이브 투어를 제공하기 위해 개발 중입니다. GPS 위치에 맞춰 지나가는 곳의 이야기를 들려주고 음성으로 길을 안내합니다.",
   "playSample": "샘플 듣기",
   "heroLocation": "Teide 산으로 가는 길",
   "videoTitle": "영상으로 보는 T-Guide",
@@ -36,20 +36,21 @@
   "playbackError": "오디오를 재생하지 못했습니다. 아래에서 한국어 번역 대본을 읽을 수 있습니다.",
   "steps": [
     [
-      "출발 전 설정하기",
-      "언어와 주행 방향을 선택하세요. T-Guide가 픽업 장소에서 주행 경로의 시작점까지 안내합니다."
+      "경로의 시작점으로 이동하기",
+      "지원 지역에서 출발하면 데모가 주행 경로의 시작점까지 안내합니다."
     ],
     [
       "달리면서 이야기 듣기",
-      "GPS로 위치를 확인해, 이야기 속 장소에 도착하면 그곳의 이야기를 들려줍니다."
+      "데모는 GPS를 이용해 주행 경로와 현재 위치, 진행 방향에 맞는 현지 이야기를 들려줍니다."
     ],
     [
-      "음성 안내 따라가기",
-      "음성으로 경로를 안내하므로 운전에 집중할 수 있습니다."
+      "음성 길 안내 따라가기",
+      "지원 경로에서는 어디로 가야 할지 음성으로 알려 줍니다."
     ]
   ],
+  "developmentStatus": "전체 투어는 개발 중입니다. 주행 진행 상황에 맞춰 이야기를 더 유연하게 제공하고, 경로에서 벗어났다가 돌아왔을 때 투어를 이어가는 기능을 개발하고 있습니다.",
   "appAvailability": "앱 이용 안내",
-  "androidAvailability": "영어와 독일어 오디오를 제공하는 무료 데모를 이용할 수 있습니다.",
+  "androidAvailability": "무료 Android 데모는 Tenerife의 지원 경로에서 이용할 수 있으며, 영어와 독일어 오디오를 제공합니다.",
   "androidDemoLink": "Google Play에서 무료 Android 데모 받기",
   "iosAvailability": "출시를 준비 중입니다.",
   "availability": "앱의 한국어 오디오는 아직 제공되지 않습니다. iPhone 버전이 App Store에 출시되면 여기에 다운로드 링크를 안내하겠습니다.",

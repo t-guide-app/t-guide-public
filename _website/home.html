@@ -8,6 +8,7 @@
   <title>{{title}}</title>
   <link rel="canonical" href="{{canonical}}">
 {{alternates}}
+{{structuredData}}
   <link rel="alternate" href="/updates.xml" type="application/rss+xml" title="{{updates}}">
   <link rel="icon" href="/assets/site/mascot.webp" type="image/webp">
   <link rel="stylesheet" href="/assets/site/site.css?v={{stylesheetRevision}}">
@@ -117,7 +118,7 @@
               <dt>Android <span>Google Play</span></dt>
               <dd>
                 <p>{{androidAvailability}}</p>
-                <a class="button store-link" href="https://play.google.com/store/apps/details?id=com.tguide.modular">{{androidDemoLink}}</a>
+                <a class="button store-link" href="{{demoInstallUrl}}">{{androidDemoLink}}</a>
               </dd>
             </div>
             <div>
@@ -125,6 +126,7 @@
               <dd>{{iosAvailability}}</dd>
             </div>
           </dl>
+          <p class="availability"><span aria-hidden="true"></span>{{developmentStatus}}</p>
           <p class="availability"><span aria-hidden="true"></span>{{availability}}</p>
           <a class="updates-link" href="/updates.xml" hreflang="en">{{updates}}</a>
         </section>
@@ -140,8 +142,7 @@
       </a>
       <div class="footer-docs">
         <p>{{technical}}</p>
-        <a href="https://t-guide.app/stitcher-method-v1.html" hreflang="en" lang="en">Stitcher Method v1</a>
-        <a href="https://t-guide.app/parallel-gpx-trigger-v1.html" hreflang="en" lang="en">Parallel GPX Trigger Handling v1</a>
+{{disclosureLinks}}
       </div>
       <div class="footer-credits">
         <p>{{credits}}</p>

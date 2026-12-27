@@ -4,14 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b1c">
-  <meta name="description" content="Hear stories about Tenerife as you drive past the places they’re about. Listen to a sample from the T-Guide app.">
-  <title>T-Guide — An Audio Guide for Driving Tenerife</title>
+  <meta name="description" content="T-Guide is a Tenerife driving audio guide in development. Its free Android demo offers GPS-triggered stories and spoken directions in English and German.">
+  <title>T-Guide | Tenerife Audio Guide for Self-Drive Tours</title>
   <link rel="canonical" href="https://t-guide.app/">
   <link rel="alternate" hreflang="en" href="https://t-guide.app/">
   <link rel="alternate" hreflang="de-DE" href="https://t-guide.app/de/">
   <link rel="alternate" hreflang="pl-PL" href="https://t-guide.app/pl/">
   <link rel="alternate" hreflang="ko-KR" href="https://t-guide.app/ko/">
   <link rel="alternate" hreflang="x-default" href="https://t-guide.app/">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://t-guide.app/#website",
+          "url": "https://t-guide.app/",
+          "name": "T-Guide",
+          "inLanguage": [
+            "en",
+            "de-DE",
+            "pl-PL",
+            "ko-KR"
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://t-guide.app/#webpage",
+          "url": "https://t-guide.app/",
+          "name": "T-Guide | Tenerife Audio Guide for Self-Drive Tours",
+          "description": "T-Guide is a Tenerife driving audio guide in development. Its free Android demo offers GPS-triggered stories and spoken directions in English and German.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://t-guide.app/#website"
+          },
+          "mainEntity": {
+            "@id": "https://t-guide.app/#app"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://t-guide.app/#app",
+          "url": "https://t-guide.app/",
+          "name": "T-Guide",
+          "description": "T-Guide is a Tenerife driving audio guide in development. Its free Android demo offers GPS-triggered stories and spoken directions in English and German.",
+          "creativeWorkStatus": "The full tour is in development. We’re still working on narration that adapts more closely to your progress along the route and on resuming the tour after a detour.",
+          "applicationCategory": "TravelApplication",
+          "operatingSystem": "Android",
+          "inLanguage": [
+            "en",
+            "de"
+          ],
+          "installUrl": "https://play.google.com/store/apps/details?id=com.tguide.modular",
+          "spatialCoverage": {
+            "@type": "Place",
+            "name": "Tenerife, Canary Islands"
+          },
+          "featureList": [
+            "From a supported pickup area, the demo guides you to the start of your route.",
+            "GPS cues play local stories based on the route you’re on, your location, and your direction of travel.",
+            "On supported routes, spoken driving directions guide you along the way."
+          ]
+        }
+      ]
+    }
+  </script>
   <link rel="alternate" href="/updates.xml" type="application/rss+xml" title="Follow launch updates (RSS)">
   <link rel="icon" href="/assets/site/mascot.webp" type="image/webp">
   <link rel="stylesheet" href="/assets/site/site.css?v=1fb76eed496c">
@@ -62,7 +119,7 @@
             </div>
           </div>
         </div>
-        <p class="hero-description">T-Guide plays local stories as you reach the places they’re about, with spoken directions along the way.</p>
+        <p class="hero-description">T-Guide is being developed to turn a drive in your rental car into a professionally guided excursion on Tenerife, with local stories triggered by GPS and spoken driving directions.</p>
         <a class="button" href="#listen"><span class="play-icon" aria-hidden="true"></span>Hear a sample</a>
       </div>
       <div class="shell hero-caption"><span aria-hidden="true"></span>Road to Mount Teide</div>
@@ -250,16 +307,16 @@
         <h2 id="how-heading">How it works</h2>
         <ol class="drive-steps">
           <li>
-            <h3>Set up before you drive</h3>
-            <p>Choose your language and direction, then let T-Guide guide you from your pickup area to the route entrance.</p>
+            <h3>Get to the start</h3>
+            <p>From a supported pickup area, the demo guides you to the start of your route.</p>
           </li>
           <li>
-            <h3>Listen along the route</h3>
-            <p>GPS cues bring in local stories as you reach the places they describe.</p>
+            <h3>Hear stories along the way</h3>
+            <p>GPS cues play local stories based on the route you’re on, your location, and your direction of travel.</p>
           </li>
           <li>
             <h3>Follow spoken directions</h3>
-            <p>Navigation cues help you follow the route while you keep your attention on the road.</p>
+            <p>On supported routes, spoken driving directions guide you along the way.</p>
           </li>
         </ol>
         <section class="app-availability" id="app-availability" aria-labelledby="availability-heading">
@@ -268,7 +325,7 @@
             <div>
               <dt>Android <span>Google Play</span></dt>
               <dd>
-                <p>The free demo is available with English and German audio.</p>
+                <p>The free Android demo covers supported routes on Tenerife and offers audio in English and German.</p>
                 <a class="button store-link" href="https://play.google.com/store/apps/details?id=com.tguide.modular">Get the free Android demo on Google Play</a>
               </dd>
             </div>
@@ -277,6 +334,7 @@
               <dd>Release in preparation.</dd>
             </div>
           </dl>
+          <p class="availability"><span aria-hidden="true"></span>The full tour is in development. We’re still working on narration that adapts more closely to your progress along the route and on resuming the tour after a detour.</p>
           <p class="availability"><span aria-hidden="true"></span>The iPhone download link will appear here after the App Store release.</p>
           <a class="updates-link" href="/updates.xml" hreflang="en">Follow launch updates (RSS)</a>
         </section>
@@ -292,8 +350,8 @@
       </a>
       <div class="footer-docs">
         <p>Technical disclosures</p>
-        <a href="https://t-guide.app/stitcher-method-v1.html" hreflang="en" lang="en">Stitcher Method v1</a>
-        <a href="https://t-guide.app/parallel-gpx-trigger-v1.html" hreflang="en" lang="en">Parallel GPX Trigger Handling v1</a>
+        <a href="/stitcher-method-v1.html" hreflang="en" lang="en">Stitcher Method v1</a>
+        <a href="/parallel-gpx-trigger-v1.html" hreflang="en" lang="en">Parallel GPX Trigger Handling v1</a>
       </div>
       <div class="footer-credits">
         <p>Photo and map</p>

@@ -4,14 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b1c">
-  <meta name="description" content="Tenerife를 달리며 눈앞에 펼쳐지는 장소의 이야기를 들어 보세요. T-Guide 앱의 오디오 샘플을 만나 보세요.">
-  <title>T-Guide – Tenerife 드라이브 오디오 가이드</title>
+  <meta name="description" content="T-Guide는 개발 중인 Tenerife 렌터카 여행 가이드입니다. 무료 Android 데모는 GPS 기반 이야기와 음성 길 안내를 영어와 독일어로 제공합니다.">
+  <title>T-Guide | Tenerife 렌터카 여행 오디오 가이드</title>
   <link rel="canonical" href="https://t-guide.app/ko/">
   <link rel="alternate" hreflang="en" href="https://t-guide.app/">
   <link rel="alternate" hreflang="de-DE" href="https://t-guide.app/de/">
   <link rel="alternate" hreflang="pl-PL" href="https://t-guide.app/pl/">
   <link rel="alternate" hreflang="ko-KR" href="https://t-guide.app/ko/">
   <link rel="alternate" hreflang="x-default" href="https://t-guide.app/">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://t-guide.app/#website",
+          "url": "https://t-guide.app/",
+          "name": "T-Guide",
+          "inLanguage": [
+            "en",
+            "de-DE",
+            "pl-PL",
+            "ko-KR"
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://t-guide.app/ko/#webpage",
+          "url": "https://t-guide.app/ko/",
+          "name": "T-Guide | Tenerife 렌터카 여행 오디오 가이드",
+          "description": "T-Guide는 개발 중인 Tenerife 렌터카 여행 가이드입니다. 무료 Android 데모는 GPS 기반 이야기와 음성 길 안내를 영어와 독일어로 제공합니다.",
+          "inLanguage": "ko-KR",
+          "isPartOf": {
+            "@id": "https://t-guide.app/#website"
+          },
+          "mainEntity": {
+            "@id": "https://t-guide.app/#app"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://t-guide.app/#app",
+          "url": "https://t-guide.app/",
+          "name": "T-Guide",
+          "description": "T-Guide는 개발 중인 Tenerife 렌터카 여행 가이드입니다. 무료 Android 데모는 GPS 기반 이야기와 음성 길 안내를 영어와 독일어로 제공합니다.",
+          "creativeWorkStatus": "전체 투어는 개발 중입니다. 주행 진행 상황에 맞춰 이야기를 더 유연하게 제공하고, 경로에서 벗어났다가 돌아왔을 때 투어를 이어가는 기능을 개발하고 있습니다.",
+          "applicationCategory": "TravelApplication",
+          "operatingSystem": "Android",
+          "inLanguage": [
+            "en",
+            "de"
+          ],
+          "installUrl": "https://play.google.com/store/apps/details?id=com.tguide.modular",
+          "spatialCoverage": {
+            "@type": "Place",
+            "name": "Tenerife, 카나리아 제도"
+          },
+          "featureList": [
+            "지원 지역에서 출발하면 데모가 주행 경로의 시작점까지 안내합니다.",
+            "데모는 GPS를 이용해 주행 경로와 현재 위치, 진행 방향에 맞는 현지 이야기를 들려줍니다.",
+            "지원 경로에서는 어디로 가야 할지 음성으로 알려 줍니다."
+          ]
+        }
+      ]
+    }
+  </script>
   <link rel="alternate" href="/updates.xml" type="application/rss+xml" title="출시 소식 구독 (RSS, 영어)">
   <link rel="icon" href="/assets/site/mascot.webp" type="image/webp">
   <link rel="stylesheet" href="/assets/site/site.css?v=1fb76eed496c">
@@ -59,7 +116,7 @@
             </div>
           </div>
         </div>
-        <p class="hero-description">T-Guide는 차로 지나는 곳마다 그곳의 이야기를 들려주고, 경로를 음성으로 안내합니다.</p>
+        <p class="hero-description">T-Guide는 렌터카로 Tenerife를 여행할 때 전문 가이드와 함께하는 듯한 드라이브 투어를 제공하기 위해 개발 중입니다. GPS 위치에 맞춰 지나가는 곳의 이야기를 들려주고 음성으로 길을 안내합니다.</p>
         <a class="button" href="#listen"><span class="play-icon" aria-hidden="true"></span>샘플 듣기</a>
       </div>
       <div class="shell hero-caption"><span aria-hidden="true"></span>Teide 산으로 가는 길</div>
@@ -223,16 +280,16 @@
         <h2 id="how-heading">이용 방법</h2>
         <ol class="drive-steps">
           <li>
-            <h3>출발 전 설정하기</h3>
-            <p>언어와 주행 방향을 선택하세요. T-Guide가 픽업 장소에서 주행 경로의 시작점까지 안내합니다.</p>
+            <h3>경로의 시작점으로 이동하기</h3>
+            <p>지원 지역에서 출발하면 데모가 주행 경로의 시작점까지 안내합니다.</p>
           </li>
           <li>
             <h3>달리면서 이야기 듣기</h3>
-            <p>GPS로 위치를 확인해, 이야기 속 장소에 도착하면 그곳의 이야기를 들려줍니다.</p>
+            <p>데모는 GPS를 이용해 주행 경로와 현재 위치, 진행 방향에 맞는 현지 이야기를 들려줍니다.</p>
           </li>
           <li>
-            <h3>음성 안내 따라가기</h3>
-            <p>음성으로 경로를 안내하므로 운전에 집중할 수 있습니다.</p>
+            <h3>음성 길 안내 따라가기</h3>
+            <p>지원 경로에서는 어디로 가야 할지 음성으로 알려 줍니다.</p>
           </li>
         </ol>
         <section class="app-availability" id="app-availability" aria-labelledby="availability-heading">
@@ -241,7 +298,7 @@
             <div>
               <dt>Android <span>Google Play</span></dt>
               <dd>
-                <p>영어와 독일어 오디오를 제공하는 무료 데모를 이용할 수 있습니다.</p>
+                <p>무료 Android 데모는 Tenerife의 지원 경로에서 이용할 수 있으며, 영어와 독일어 오디오를 제공합니다.</p>
                 <a class="button store-link" href="https://play.google.com/store/apps/details?id=com.tguide.modular">Google Play에서 무료 Android 데모 받기</a>
               </dd>
             </div>
@@ -250,6 +307,7 @@
               <dd>출시를 준비 중입니다.</dd>
             </div>
           </dl>
+          <p class="availability"><span aria-hidden="true"></span>전체 투어는 개발 중입니다. 주행 진행 상황에 맞춰 이야기를 더 유연하게 제공하고, 경로에서 벗어났다가 돌아왔을 때 투어를 이어가는 기능을 개발하고 있습니다.</p>
           <p class="availability"><span aria-hidden="true"></span>앱의 한국어 오디오는 아직 제공되지 않습니다. iPhone 버전이 App Store에 출시되면 여기에 다운로드 링크를 안내하겠습니다.</p>
           <a class="updates-link" href="/updates.xml" hreflang="en">출시 소식 구독 (RSS, 영어)</a>
         </section>
@@ -265,8 +323,8 @@
       </a>
       <div class="footer-docs">
         <p>공개 기술 문서 (영어)</p>
-        <a href="https://t-guide.app/stitcher-method-v1.html" hreflang="en" lang="en">Stitcher Method v1</a>
-        <a href="https://t-guide.app/parallel-gpx-trigger-v1.html" hreflang="en" lang="en">Parallel GPX Trigger Handling v1</a>
+        <a href="/stitcher-method-v1.html" hreflang="en" lang="en">Stitcher Method v1</a>
+        <a href="/parallel-gpx-trigger-v1.html" hreflang="en" lang="en">Parallel GPX Trigger Handling v1</a>
       </div>
       <div class="footer-credits">
         <p>사진 및 지도 출처</p>

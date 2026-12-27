@@ -1,3 +1,9 @@
+---
+title: Parallel GPX Trigger Handling — Method Description v1
+description: Public technical disclosure of T-Guide’s method for selecting among narration variants at the same GPS trigger on a driving route.
+canonical_url: https://t-guide.app/parallel-gpx-trigger-v1.html
+---
+
 # Parallel GPX Trigger Handling — Method Description v1
 
 ## Prior Art Notice
@@ -16,7 +22,7 @@ This document describes the design and operating principles of the parallel GPX 
 
 **Version:** 1.0  
 **System:** T-Guide route-based guided audio compiler  
-**Companion document:** [T-Guide Audio Stitcher — Method Description](stitcher-method-v1.md)
+**Companion document:** [T-Guide Audio Stitcher — Method Description](https://t-guide.app/stitcher-method-v1.html)
 
 ---
 
