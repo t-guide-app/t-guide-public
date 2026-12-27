@@ -1,5 +1,5 @@
 {
-  "reviewedEnglishRevision": "cbdad2818d4a3067345782ed4e29c49b1b9a6ced40b091505032f1a138005803",
+  "reviewedEnglishRevision": "cb1610b8f15c56cf07b0613b68543a711a6042a252f3759c82e203dc965662d6",
   "title": "T-Guide | Tenerife 렌터카 여행 오디오 가이드",
   "description": "T-Guide는 개발 중인 Tenerife 렌터카 여행 가이드입니다. 무료 Android 데모는 GPS 기반 이야기와 음성 길 안내를 영어와 독일어로 제공합니다.",
   "skip": "본문 바로가기",
@@ -9,6 +9,8 @@
   "watchVideo": "영상",
   "how": "이용 방법",
   "slogan": "안에는 정교한 기술. 사용은 간편하게.",
+  "flowHeading": "T-Guide를 한 번만 켜세요. 드라이브를 즐기세요.",
+  "flowDescription": "주차한 상태에서 투어를 설정하고 시작하세요. 출발한 뒤에는 휴대폰을 다시 조작할 필요 없이 투어를 끝까지 이어갈 수 있도록 하는 것이 목표입니다. 데모에서는 음성으로 투어 시작점까지 안내하고, 지원되는 경로에서는 GPS 위치에 맞춰 지나가는 곳의 이야기를 들려줍니다.",
   "island": "Tenerife, 카나리아 제도",
   "headline": "Tenerife를 달리며",
   "headlineAccent": "섬의 이야기를 들어 보세요.",
