@@ -10,7 +10,7 @@ Run `node _website/build.mjs` to regenerate the four static pages and `node _web
 
 ## Search discovery
 
-`_website/discovery.mjs` registers the public canonical URLs and groups translations of the same page. The build uses those groups for reciprocal `hreflang` and the XML sitemap. It also generates `robots.txt` and renders page and software metadata from the visible localized copy. The two existing Markdown disclosures use Jekyll for their HTML and declare their HTTPS canonicals in front matter.
+`_website/discovery.mjs` registers the public canonical URLs and groups translations of the same page. The build uses those groups for reciprocal `hreflang` and the XML sitemap. It also generates `robots.txt` and renders page and software metadata from the visible localized copy. Jekyll uses the disclosure metadata in `_config.yml` to render the existing Markdown files as HTML and also serves their original Markdown URLs.
 
 When a tourist-question or product page is approved for publication, register its canonical path and available translations as a new group. Give each edition its own title, description and visible source copy. Reuse `alternatesFor` for its HTML head and `renderPageSchema` with a Schema.org entity that represents what the page shows. Render the static HTML before adding the group to the sitemap. Set an `x-default` only when there is a real fallback page. Drafts stay outside the published tree.
 
